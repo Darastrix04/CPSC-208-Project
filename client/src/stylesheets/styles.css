@@ -1,0 +1,390 @@
+.flat-button, .delete-button {
+    color: white;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    user-select: none;
+}
+.flat-button {
+    background: none;
+}
+.flat-button:hover {
+    background-color: gray;
+}
+.delete-button {
+    background-color: red;
+}
+.delete-button:hover {
+    background-color: darkred;
+}
+.align-menu-button {
+    padding-left: 5rem;
+}
+.title {
+    font-size: 5rem;
+    padding-left: 12rem;
+    padding-top: 5rem;
+    padding-bottom: 2rem;
+}
+.main-menu {
+    height: 100%;
+    width: 100%;
+    opacity: 1.0;
+    transition: opacity 5s ease-in;
+    position: relative;
+    overflow: hidden;
+}
+#root {
+    width: 100%;
+    height: 100%;
+}
+.background-video {
+    opacity: 100;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 100;
+    object-fit: cover;
+    z-index: 0;
+}
+.settingsText {
+    color: rgb(166, 220, 255);
+    font-size: xx-large;
+    padding-left: 12rem;
+    padding-top: 1rem;
+}
+.battery-bar-container {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    width: 11vw;
+    z-index: 115;
+    pointer-events: none;
+}
+
+.battery-text {
+    position: relative;
+    width: 100%;
+    margin-bottom: 0.25rem;
+    color: white;
+}
+
+.battery-bar {
+    position: relative;
+    width: 100%;
+    margin: 0;
+}
+.nightText {
+    margin: 1rem;
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: white;
+    font-size: xx-large;
+    z-index: 101;
+}
+.timeText {
+    text-align: center;
+    font-size: large;
+}
+#viewport {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    cursor: default;
+    background: #000;
+}
+#scene {
+    height: 100%;
+    object-fit: cover;
+    width: auto;
+    max-width: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    user-select: none;
+}
+.scene-office {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: none;
+    user-select: none;
+}
+.right-switch, .left-switch {
+    position: absolute;
+    width: 6vw;
+    height: auto;
+    top: 40%;
+    cursor: pointer;
+}
+.left-switch {
+    left: 0;
+}
+.right-switch {
+    right: 0;
+}
+.camera-scene {
+    position: absolute;
+    width: auto;
+    height: 100%;
+    max-width: none;
+    left: 0;
+    top: 0;
+    margin-left: 0;
+    padding-left: 0;
+    background: transparent;
+    user-select: none;
+    z-index: 1;
+}
+
+/*
+ * Camera backgrounds are 1600x720 (2.222:1). Keeping their height at
+ * 100% lets the extra width extend beyond the screen, like the original FNAF
+ * camera feeds. The animation slowly sweeps across that extra image area.
+ */
+.camera-scene.camera-pan {
+    animation: camera-pan 18s ease-in-out infinite alternate;
+}
+
+@keyframes camera-pan {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(min(0px, calc(100vw - 222.222vh)));
+    }
+}
+.camera-map {
+    position: absolute;
+    right: 3%;
+    bottom: 8%;
+    width: min(35vw, 45vh, 500px);
+    z-index: 2;
+}
+
+.camera-map-outline {
+    position: absolute;
+    width: 101%;
+    height: 101%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    user-select: none;
+    z-index: 3;
+}
+.camera-feed-image {
+    display: block;
+    width: 100%;
+    user-select: none;
+    height: auto;
+}
+.camera-name {
+    left: 0%;
+    top: 0%;
+    position: absolute;
+    width: 50%;
+    height: auto;
+    z-index: 3;
+}
+.cam-1a-button {
+    left: 30%;
+    top: 10%;
+    position: absolute;
+    width: 10%;
+    height: auto;
+    cursor: pointer;
+    user-select: none;
+    z-index: 3;
+}
+.cam-1b-button {
+    left: 30%;
+    top: 22%;
+    position: absolute;
+    width: 10%;
+    height: auto;
+    cursor: pointer;
+    user-select: none;
+    z-index: 3;
+}
+.cam-1c-button {
+    left: 10%;
+    top: 40%;
+    position: absolute;
+    width: 10%;
+    height: auto;
+    cursor: pointer;
+    user-select: none;
+    z-index: 3;
+}
+
+.cam-2a-button {
+    left: 30%;
+    bottom: 22%;
+    position: absolute;
+    width: 10%;
+    height: auto;
+    user-select: none;
+    cursor: pointer;
+    z-index: 3;
+}
+.cam-2b-button {
+    left: 30%;
+    bottom: 12%;
+    position: absolute;
+    width: 10%;
+    user-select: none;
+    height: auto;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.cam-3-button {
+    left: 8%;
+    bottom: 28%;
+    position: absolute;
+    width: 10%;
+    user-select: none;
+    height: auto;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.cam-4a-button {
+    right: 40%;
+    bottom: 22%;
+    position: absolute;
+    width: 10%;
+    height: auto;
+    user-select: none;
+    cursor: pointer;
+    z-index: 3;
+}
+.cam-4b-button {
+    right: 40%;
+    bottom: 12%;
+    position: absolute;
+    width: 10%;
+    height: auto;
+    user-select: none;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.cam-5-button {
+    left: 0%;
+    top: 28%;
+    position: absolute;
+    width: 10%;
+    height: auto;
+    cursor: pointer;
+    user-select: none;
+    z-index: 3;
+}
+.cam-6-button {
+    right: 8%;
+    bottom: 32%;
+    position: absolute;
+    width: 10%;
+    height: auto;
+    user-select: none;
+    cursor: pointer;
+    z-index: 3;
+}
+.cam-7-button {
+    right: 10%;
+    top: 26%;
+    position: absolute;
+    width: 10%;
+    height: auto;
+    user-select: none;
+    cursor: pointer;
+    z-index: 3;
+}
+.camera-button {
+    position: fixed;
+    left: 50%;
+    bottom: 1%;
+    transform: translateX(-50%);
+    z-index: 21;
+    cursor: pointer;
+}
+#cameraSection {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: transparent;
+}
+.office-door{
+    z-index: 30;
+    position: absolute;
+    background: transparent;
+}
+#leftDoor {
+    top: 6%;
+    left: 5%;
+    width: 15%;
+    height: 120%;
+}
+#rightDoor {
+    top: 6%;
+    right: 6%;
+    width: 15%;
+    height: 120%;
+}
+.main-menu-transition{
+    height: 100%;
+    width: 100%;
+    opacity: 0;
+}
+.cut-scene {
+    position: absolute;
+    transition: opacity 5s ease-in;
+    height: 100%;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+.cut-scene-ease-in {
+    opacity: 100;
+}
+.cut-scene-ease-out{
+    transition: opacity 3s ease-out;
+    opacity: 0;
+}
+#backgroundCutScene {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    display: none;
+}
+.cut-scene-text {
+    z-index: 1;
+    color: white;
+    font-size: 300%;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transition: opacity 3s ease-in;
+    transform: translate(-50%, -50%);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+    display: none;
+}
+#staticScene {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    display: none;
+}
+#game{
+    z-index: 200;
+}
