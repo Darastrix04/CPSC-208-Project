@@ -385,3 +385,6 @@
     position: relative;
     display: none;
 }
+#game{
+    z-index: 200;
+}

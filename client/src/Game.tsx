@@ -130,6 +130,7 @@ export default function Game() {
 
 
     async function foxyAttemptAttack(anim:Foxy, timeWait: number): Promise<void> {
+        await pause(1800);
         await pause(timeWait);
         if(!leftSwitch.current?.getIsDoorClosed()) {
             if(camFeed.getIsUsingCam()) {
@@ -225,7 +226,7 @@ export default function Game() {
                 if (anim instanceof Foxy && anim.getPosition() >= 3 && !isAnimatronicAttacking.current) {
                 isAnimatronicAttacking.current = true;
                 camFeed.setFoxyRun(false);
-                foxyAttemptAttack(anim, camFeed.getFoxyRun() === false ? 2400 : 15000);
+                foxyAttemptAttack(anim, camFeed.getFoxyRun() === false ? 250 : 15000);
             }
             if (time % anim.getMoveInt()! === 0 && time != 0) {
 
@@ -373,7 +374,11 @@ export default function Game() {
     
     
     return (
-    <>
+    <div id="game" onKeyDown={(event) => {
+        if(event.key.toLowerCase() == "f") {
+            setHr(6);
+        }
+    }}>
     <CutsceneView night={night} />
     <CameraView />
     <GameHUD />
@@ -383,7 +388,7 @@ export default function Game() {
             rightSwitch={rightSwitch}
         />
     </Office>
-    </>
+    </div>
     );
 }
 
