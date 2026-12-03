@@ -29,9 +29,10 @@ export default function Options() {
             <source src="ASSETS/VIDEOS/main_menu_background.mp4" type="video/mp4" />                                       {/* BACKGROUND VIDEO */}  
         </video>
         <div className="main-menu">
-            <div id="title" className="h1 title text-white"><button className='flat-button' onClick={() => {audioHandler.playSFX(audioHandler.SFX.click);
-                if(selectedNight !== undefined){
-                    setNight(selectedNight as number);
+            <div id="title" className="h1 title text-white"><button className='flat-button' onClick={() => {
+                audioHandler.playSFX(audioHandler.SFX.click);
+                if(selectedNight !== undefined) {
+                    setNight(selectedNight as number); 
                 }
                 setDisplay(Pages.MainMenu);}}>{'<'}</button>Options</div>
             <div className="settingsText">CURRENT NIGHT: {night}</div>

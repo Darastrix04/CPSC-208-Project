@@ -138,6 +138,9 @@
     user-select: none;
     z-index: 1;
 }
+#testing {
+    z-index: 1000;
+}
 
 /*
  * Camera backgrounds are 1600x720 (2.222:1). Keeping their height at
@@ -384,7 +387,4 @@
     overflow: hidden;
     position: relative;
     display: none;
-}
-#game{
-    z-index: 200;
 }

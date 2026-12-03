@@ -358,10 +358,12 @@ export default function Game() {
         document.getElementById("HUD")?.setAttribute("style", "display: block;");
         document.getElementById("gameView")?.setAttribute("style", "display: block;");
         document.getElementById("backgroundCutScene")?.setAttribute("style", "display: none;");
-        setNight(night + 1);
-        // if(maxNight < (night - 1)) {
-        //     setMaxNight(night);
-        // } 
+        if(night + 1 <= 5) {
+            setNight(night + 1);
+        }
+        if(maxNight < (night - 1) && maxNight < 6) {
+            setMaxNight(night);
+        } 
     };
 
     const animateStatic = () => {
@@ -386,7 +388,7 @@ export default function Game() {
             }
         }
         }, 40);
-    } 
+    }
     
     
     return (

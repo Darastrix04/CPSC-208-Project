@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { usePage } from "./PageContext";
+import { useGame } from "./GameContext";
 
 interface OfficeViewProps {
     children?: ReactNode;
@@ -8,6 +9,7 @@ interface OfficeViewProps {
 export default function Office({children}: OfficeViewProps) {
     
     const {display} = usePage();
+    const {setHr} = useGame();
 
 
     useEffect(() => {

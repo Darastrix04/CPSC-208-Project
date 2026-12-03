@@ -40,7 +40,6 @@ export default function MultiPlayer({children}: MultiPlayer) {
     const joinLobby = (lobby: string) => {
         try {
             sendMessage(`joinLobby_${pid}_${lobby}`);
-            setSelectedLobby(lobby);
             console.log("joining lobby");
         } catch (error) {
             console.log("couldn't join Lobby. Server Possibly down ", error);
@@ -130,7 +129,11 @@ export default function MultiPlayer({children}: MultiPlayer) {
                     }
                 break;
                 case "joined":
-                    setOtherPlayer(messageParts[1]);
+                    if(pid !== messageParts[1]) {
+                        setSelectedLobby(messageParts[1] as string);
+                    } else {
+                        setOtherPlayer(messageParts[1]);
+                    }
                 break;
             }
 		setWs(connection);
