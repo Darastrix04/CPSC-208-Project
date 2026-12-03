@@ -72,8 +72,7 @@ export default function Game() {
             if (event.key.toLowerCase() === "f") {
                 console.log("F key detected");
                 setHr(5);
-                setTime(89);
-                
+                setTime(88);
             }
         };
 
@@ -337,6 +336,7 @@ export default function Game() {
         document.getElementById("HUD")?.setAttribute("style", "display: none;");
         document.getElementById("cutSceneText")?.setAttribute("style", "display: block;");
         document.getElementById("backgroundCutScene")?.setAttribute("style", "display: block;");
+        document.getElementById("cutSceneHr")!.textContent = "5 AM"
         audioHandler.playSFX(audioHandler.SFX.victory_bell);
         await pause(10000);
         document.getElementById("cutSceneHr")!.textContent = "6 AM"
@@ -345,11 +345,11 @@ export default function Game() {
         if(night + 1 == 6) {
             document.getElementById("cutSceneText")?.setAttribute("style", "display: none;");
             document.getElementById("backgroundCutScene")?.setAttribute("src", "ASSETS/TEXTURES/CUTSCENE/good_ending.png");
-            document.getElementById("backGroundCutscene")?.classList.toggle("cut-scene-ease-in");
+            document.getElementById("backGroundCutscene")?.classList.add("cut-scene-ease-in");
             await pause(10000);
             setDisplay(Pages.MainMenu);
         }
-        document.getElementById("cutSceneText")?.classList.toggle("cut-scene-ease-out");
+        document.getElementById("cutSceneText")?.classList.remove("cut-scene-ease-out");
         document.getElementById("cutSceneHr")!.textContent = "12:00 AM"
         document.getElementById("cutSceneNightText")!.textContent = `night ${night + 1}`;
         await pause(5000);

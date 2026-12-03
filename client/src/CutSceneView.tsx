@@ -1,7 +1,7 @@
+
 interface CutsceneViewProps {
     night: number;
 }
-
 
 export default function CutsceneView({night}: CutsceneViewProps) {
     return (
@@ -13,7 +13,7 @@ export default function CutsceneView({night}: CutsceneViewProps) {
                     5 AM
                 </div>
                 <div id="cutSceneNightText">
-                    night
+                    night {night}
                 </div>
             </div>
         </>
