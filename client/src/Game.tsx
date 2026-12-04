@@ -69,7 +69,7 @@ export default function Game() {
         }
     }, []);
 
-    // Listen for F key presses anywhere in the browser window
+    // Listen for gameplay shortcuts anywhere in the browser window
     useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === "Escape" && !event.repeat) {
@@ -176,7 +176,6 @@ export default function Game() {
             animateStatic();
             await pause(7000);
             if (isExitingGame.current) return;
-        if (isExitingGame.current) return;
             onDeathCleanUp();
             setDisplay(Pages.MainMenu);
         } else {
@@ -201,11 +200,9 @@ export default function Game() {
             anim.attack();
             await pause(1400);
             if (isExitingGame.current) return;
-        if (isExitingGame.current) return;
             animateStatic();
             await pause(7000);
             if (isExitingGame.current) return;
-        if (isExitingGame.current) return;
             onDeathCleanUp();
             setDisplay(Pages.MainMenu);
         } else {
@@ -222,7 +219,6 @@ export default function Game() {
         if(!leftSwitch.current?.getIsDoorClosed()) {
             await pause(timeWait);
             if (isExitingGame.current) return;
-        if (isExitingGame.current) return;
             if(camFeed.getIsUsingCam()) {
                 camFeed.close();
             }
@@ -232,7 +228,6 @@ export default function Game() {
             animateStatic();
             await pause(7000);
             if (isExitingGame.current) return;
-        if (isExitingGame.current) return;
             onDeathCleanUp();
             setDisplay(Pages.MainMenu);
         } else {
@@ -401,7 +396,6 @@ export default function Game() {
             document.getElementById("backGroundCutscene")?.classList.add("cut-scene-ease-in");
             await pause(10000);
             if (isExitingGame.current) return;
-        if (isExitingGame.current) return;
             setDisplay(Pages.MainMenu);
         }
         document.getElementById("cutSceneText")?.classList.remove("cut-scene-ease-out");
