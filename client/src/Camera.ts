@@ -172,7 +172,6 @@ class Camera {
         }
             this.lastCam = cam;
             const cameraMonitor = document.getElementById("cameraScene") as HTMLImageElement;
-            cameraMonitor.classList.remove("camera-pan");
             if (cam === "6" && camFeed.getCamFeed("6") !== "ASSETS/TEXTURES/OFFICE/office_bottom_layer.png") {
                 cameraMonitor.src = "ASSETS/TEXTURES/OFFICE/office_bottom_layer.png";
                 if(this.getCamFeed("6") === "ASSETS/SFX/cameras/kitchen/sfx_fumbling_kitchen_short.mp3") {
@@ -189,9 +188,6 @@ class Camera {
                     if (frame > 29) {
                         clearInterval(animation);
                         cameraMonitor.src = this.getCamFeed(this.lastCam) ?? "";
-                        if (this.isUsingCam) {
-                            this.startCameraPan(cameraMonitor);
-                        }
                     }
                 }, 20);
                 this.setFoxyRun(false);
@@ -199,17 +195,15 @@ class Camera {
                 audioHandler.stopSFX(audioHandler.SFX.chica_kitchen_audio);
                 audioHandler.stopSFX(audioHandler.SFX.freddy_kitchen_audio);
                 cameraMonitor.src = this.cameras.get(cam) ?? "ASSETS/TEXTURES/CAMERA/show_stage/show_stage_everyone.png";
-                if (this.isUsingCam) {
-                    this.startCameraPan(cameraMonitor);
-                }
             }
     }
 
     private startCameraPan(cameraMonitor: HTMLImageElement): void {
-        // Restart the animation so each selected camera begins its pan from the same edge.
-        cameraMonitor.classList.remove("camera-pan");
-        void cameraMonitor.offsetWidth;
-        cameraMonitor.classList.add("camera-pan");
+        // Start once when the monitor finishes opening. Changing feed images must not
+        // restart the animation, so the pan stays at its current position.
+        if (!cameraMonitor.classList.contains("camera-pan")) {
+            cameraMonitor.classList.add("camera-pan");
+        }
     }
 
     public updateCamFeed(cam: string, src: string) {
