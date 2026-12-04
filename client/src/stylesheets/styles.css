@@ -389,3 +389,46 @@
     position: relative;
     display: none;
 }
+
+/* Escape-key exit confirmation */
+.exit-confirmation-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.82);
+}
+.exit-confirmation {
+    width: min(92vw, 560px);
+    padding: 2rem;
+    border: 1px solid #777;
+    background: #080808;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+}
+.exit-confirmation h2 {
+    margin-bottom: 1rem;
+}
+.exit-confirmation p {
+    color: #ccc;
+}
+.exit-confirmation-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.75rem;
+}
+.exit-confirmation-buttons button {
+    padding: 0.75rem 1rem;
+    border: 1px solid #777;
+    background: transparent;
+    color: #fff;
+}
+.exit-confirmation-buttons button:hover {
+    background: #333;
+}
