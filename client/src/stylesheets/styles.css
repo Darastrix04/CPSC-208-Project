@@ -306,6 +306,79 @@
     cursor: pointer;
     z-index: 3;
 }
+
+/* Optional live animatronic location indicators on the camera map. */
+.animatronic-tracker-hint {
+    position: absolute;
+    top: 3%;
+    right: 2%;
+    z-index: 6;
+    padding: 2px 5px;
+    background: rgba(0, 0, 0, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    color: #fff;
+    font: bold clamp(7px, 0.65vw, 10px) Arial, sans-serif;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.animatronic-map-marker-group {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.animatronic-map-marker-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+}
+
+.animatronic-map-marker {
+    display: block;
+    width: clamp(25px, 3vw, 39px);
+    height: clamp(25px, 3vw, 39px);
+    object-fit: cover;
+    object-position: center;
+    image-rendering: pixelated;
+    border: 1px solid #fff;
+    border-radius: 0;
+    background: #080808;
+    box-shadow: 0 0 5px #000, 0 0 4px rgba(255, 255, 255, 0.7);
+}
+
+.animatronic-map-marker-name {
+    display: block;
+    padding: 1px 3px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: rgba(0, 0, 0, 0.92);
+    color: #fff;
+    font: 900 clamp(6px, 0.7vw, 9px)/1.2 Arial, sans-serif;
+    letter-spacing: 0.02em;
+    text-shadow: 1px 1px #000;
+    white-space: nowrap;
+}
+
+.marker-room-1a { left: 35%; top: 15%; }
+.marker-room-1b { left: 35%; top: 27%; }
+.marker-room-1c { left: 15%; top: 45%; }
+.marker-room-2a { left: 35%; top: 73%; }
+.marker-room-2b { left: 35%; top: 83%; }
+.marker-room-3  { left: 13%; top: 67%; }
+.marker-room-4a { left: 55%; top: 73%; }
+.marker-room-4b { left: 55%; top: 83%; }
+.marker-room-5  { left: 5%; top: 33%; }
+.marker-room-6  { left: 87%; top: 63%; }
+.marker-room-7  { left: 85%; top: 31%; }
+
 .camera-button {
     position: fixed;
     left: 50%;

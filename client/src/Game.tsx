@@ -92,6 +92,58 @@ export default function Game() {
         };
     }, []);
     
+    // Debug shortcuts: force the selected animatronic to attempt its next move.
+    useEffect(() => {
+        const handleForceMove = (event: KeyboardEvent) => {
+            const target = event.target as HTMLElement | null;
+            const isTyping = target?.tagName === "INPUT" ||
+                target?.tagName === "TEXTAREA" ||
+                target?.isContentEditable;
+
+            if (event.repeat || isTyping || display !== Pages.Game || showExitConfirmation ||
+                isExitingGame.current || isAnimatronicAttacking.current) {
+                return;
+            }
+
+            const key = event.key.toLowerCase();
+            const shortcuts: Record<string, string> = {
+                u: "bonnie",
+                i: "chica",
+                o: "foxy",
+                p: "freddy"
+            };
+            const selectedName = shortcuts[key];
+            if (!selectedName) return;
+
+            const animatronic = animatronics.find((character) => character.toString() === selectedName);
+            if (!animatronic || !animatronic.isActive() || animatronic.isAttacking()) return;
+
+            event.preventDefault();
+
+            // A second press at the attack position launches that character's death sequence.
+            const isAtAttackPosition =
+                (animatronic instanceof Bonnie && animatronic.getPos() === "leftDoor") ||
+                (animatronic instanceof Chicka && animatronic.getPos() === "leftDoor") ||
+                (animatronic instanceof Freddy && animatronic.getPos() === "rightDoor") ||
+                (animatronic instanceof Foxy && animatronic.getPosition() >= 4);
+
+            if (isAtAttackPosition) {
+                void forceAnimatronicDeath(animatronic);
+                return;
+            }
+
+            if (animatronic instanceof Foxy || animatronic instanceof Freddy) {
+                animatronic.forceAdvance();
+            } else {
+                animatronic.move();
+            }
+            camFeed.setCameraFeed(camFeed.getLastCam());
+        };
+
+        window.addEventListener("keydown", handleForceMove);
+        return () => window.removeEventListener("keydown", handleForceMove);
+    }, [animatronics, display, showExitConfirmation]);
+
     //game timer
     useEffect(() => {
         const interval = setInterval(() => {
@@ -110,6 +162,34 @@ export default function Game() {
     }, [battery]);
 
 
+
+
+    async function forceAnimatronicDeath(animatronic: Animatronic): Promise<void> {
+        if (isAnimatronicAttacking.current) return;
+        isAnimatronicAttacking.current = true;
+
+        if (camFeed.getIsUsingCam()) {
+            camFeed.close();
+            await pause(350);
+        }
+
+        // Open both doors so the showcase always reaches the jumpscare.
+        if (leftSwitch.current?.getIsDoorClosed()) leftSwitch.current.toggleDoor();
+        if (rightSwitch.current?.getIsDoorClosed()) rightSwitch.current.toggleDoor();
+
+        animatronic.attack();
+        const jumpscareDuration = animatronic instanceof Bonnie ? 880 :
+            animatronic instanceof Chicka ? 1280 :
+            animatronic instanceof Foxy ? 900 : 1400;
+        await pause(jumpscareDuration);
+        if (isExitingGame.current) return;
+
+        animateStatic();
+        await pause(7000);
+        if (isExitingGame.current) return;
+        onDeathCleanUp();
+        setDisplay(Pages.MainMenu);
+    }
 
 
     async function outOfPowerSequence() {
@@ -457,7 +537,7 @@ export default function Game() {
             </div>
         )}
         <CutsceneView night={night} />
-        <CameraView />
+        <CameraView animatronics={animatronics} />
         <GameHUD />
         <Office>
             <OfficeScene

@@ -55,26 +55,35 @@ class Freddy extends Animatronic{
 
     override move(): void {
         if((!camFeed.getIsUsingCam() || camFeed.getLastCam() !== this.pos?.getName())) {
-            const next = this.pos!.nextNode();
-            const currentRoom = this.pos!.getName();
-            if(camFeed.getCamFeed("1A") === "ASSETS/TEXTURES/CAMERA/show_stage/show_stage_freddy.png") {
-                camFeed.updateCamFeed("1A", "ASSETS/TEXTURES/CAMERA/show_stage/show_stage_empty.png");
-                this.pos = next;
-            } else if (camFeed.getCamFeed("1A") === "ASSETS/TEXTURES/CAMERA/show_stage/show_stage_empty.png") {
-                camFeed.updateCamEmpty(currentRoom);
-                this.pos = next;
-                if(this.getPos() === "rightDoor" || currentRoom === "rightDoor") {
-                    this.toggleLastTurnAtDoor();
-                }
-                if(!camFeed.isOccupied(next.getName())) {
-                    camFeed.updateCamFeed(next.getName(), next.getSrc());
-                }
-            }
-            console.log(`Freddy moved to ${this.getPos()}`);
-            audioHandler.playSFX(audioHandler.SFX.freddy_laugh);
+            this.advancePosition();
         } else {
             console.log("freddy attempted to move, but there is someone still on stage with him or someone is looking at him");
         }
+    }
+
+    // Debug-only movement bypasses the normal camera-stalling rule.
+    public forceAdvance(): void {
+        this.advancePosition();
+    }
+
+    private advancePosition(): void {
+        const next = this.pos!.nextNode();
+        const currentRoom = this.pos!.getName();
+        if(camFeed.getCamFeed("1A") === "ASSETS/TEXTURES/CAMERA/show_stage/show_stage_freddy.png") {
+            camFeed.updateCamFeed("1A", "ASSETS/TEXTURES/CAMERA/show_stage/show_stage_empty.png");
+            this.pos = next;
+        } else if (camFeed.getCamFeed("1A") === "ASSETS/TEXTURES/CAMERA/show_stage/show_stage_empty.png") {
+            camFeed.updateCamEmpty(currentRoom);
+            this.pos = next;
+            if(this.getPos() === "rightDoor" || currentRoom === "rightDoor") {
+                this.toggleLastTurnAtDoor();
+            }
+            if(!camFeed.isOccupied(next.getName())) {
+                camFeed.updateCamFeed(next.getName(), next.getSrc());
+            }
+        }
+        console.log(`Freddy moved to ${this.getPos()}`);
+        audioHandler.playSFX(audioHandler.SFX.freddy_laugh);
     }
 
     public override attack() {
