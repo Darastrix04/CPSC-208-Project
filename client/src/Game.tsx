@@ -132,7 +132,7 @@ export default function Game() {
                 return;
             }
 
-            if (animatronic instanceof Foxy) {
+            if (animatronic instanceof Foxy || animatronic instanceof Freddy) {
                 animatronic.forceAdvance();
             } else {
                 animatronic.move();
