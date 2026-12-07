@@ -119,7 +119,24 @@ export default function Game() {
             if (!animatronic || !animatronic.isActive() || animatronic.isAttacking()) return;
 
             event.preventDefault();
-            animatronic.move();
+
+            // A second press at the attack position launches that character's death sequence.
+            const isAtAttackPosition =
+                (animatronic instanceof Bonnie && animatronic.getPos() === "leftDoor") ||
+                (animatronic instanceof Chicka && animatronic.getPos() === "leftDoor") ||
+                (animatronic instanceof Freddy && animatronic.getPos() === "rightDoor") ||
+                (animatronic instanceof Foxy && animatronic.getPosition() >= 4);
+
+            if (isAtAttackPosition) {
+                void forceAnimatronicDeath(animatronic);
+                return;
+            }
+
+            if (animatronic instanceof Foxy) {
+                animatronic.forceAdvance();
+            } else {
+                animatronic.move();
+            }
             camFeed.setCameraFeed(camFeed.getLastCam());
         };
 
@@ -145,6 +162,34 @@ export default function Game() {
     }, [battery]);
 
 
+
+
+    async function forceAnimatronicDeath(animatronic: Animatronic): Promise<void> {
+        if (isAnimatronicAttacking.current) return;
+        isAnimatronicAttacking.current = true;
+
+        if (camFeed.getIsUsingCam()) {
+            camFeed.close();
+            await pause(350);
+        }
+
+        // Open both doors so the showcase always reaches the jumpscare.
+        if (leftSwitch.current?.getIsDoorClosed()) leftSwitch.current.toggleDoor();
+        if (rightSwitch.current?.getIsDoorClosed()) rightSwitch.current.toggleDoor();
+
+        animatronic.attack();
+        const jumpscareDuration = animatronic instanceof Bonnie ? 880 :
+            animatronic instanceof Chicka ? 1280 :
+            animatronic instanceof Foxy ? 900 : 1400;
+        await pause(jumpscareDuration);
+        if (isExitingGame.current) return;
+
+        animateStatic();
+        await pause(7000);
+        if (isExitingGame.current) return;
+        onDeathCleanUp();
+        setDisplay(Pages.MainMenu);
+    }
 
 
     async function outOfPowerSequence() {
