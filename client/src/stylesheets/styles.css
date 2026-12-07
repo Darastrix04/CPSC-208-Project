@@ -306,6 +306,58 @@
     cursor: pointer;
     z-index: 3;
 }
+
+/* Optional live animatronic location indicators on the camera map. */
+.animatronic-tracker-hint {
+    position: absolute;
+    top: 3%;
+    right: 2%;
+    z-index: 6;
+    padding: 2px 5px;
+    background: rgba(0, 0, 0, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    color: #fff;
+    font: bold clamp(7px, 0.65vw, 10px) Arial, sans-serif;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.animatronic-map-marker-group {
+    position: absolute;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.animatronic-map-marker {
+    display: block;
+    width: clamp(17px, 2.1vw, 29px);
+    height: clamp(17px, 2.1vw, 29px);
+    object-fit: cover;
+    object-position: center;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: #080808;
+    box-shadow: 0 0 5px #000, 0 0 4px rgba(255, 255, 255, 0.7);
+}
+
+.marker-room-1a { left: 35%; top: 15%; }
+.marker-room-1b { left: 35%; top: 27%; }
+.marker-room-1c { left: 15%; top: 45%; }
+.marker-room-2a { left: 35%; top: 73%; }
+.marker-room-2b { left: 35%; top: 83%; }
+.marker-room-3  { left: 13%; top: 67%; }
+.marker-room-4a { left: 55%; top: 73%; }
+.marker-room-4b { left: 55%; top: 83%; }
+.marker-room-5  { left: 5%; top: 33%; }
+.marker-room-6  { left: 87%; top: 63%; }
+.marker-room-7  { left: 85%; top: 31%; }
+
 .camera-button {
     position: fixed;
     left: 50%;
