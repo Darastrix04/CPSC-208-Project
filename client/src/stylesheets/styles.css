@@ -348,8 +348,9 @@
     height: clamp(25px, 3vw, 39px);
     object-fit: cover;
     object-position: center;
+    image-rendering: pixelated;
     border: 1px solid #fff;
-    border-radius: 3px;
+    border-radius: 0;
     background: #080808;
     box-shadow: 0 0 5px #000, 0 0 4px rgba(255, 255, 255, 0.7);
 }
