@@ -92,6 +92,41 @@ export default function Game() {
         };
     }, []);
     
+    // Debug shortcuts: force the selected animatronic to attempt its next move.
+    useEffect(() => {
+        const handleForceMove = (event: KeyboardEvent) => {
+            const target = event.target as HTMLElement | null;
+            const isTyping = target?.tagName === "INPUT" ||
+                target?.tagName === "TEXTAREA" ||
+                target?.isContentEditable;
+
+            if (event.repeat || isTyping || display !== Pages.Game || showExitConfirmation ||
+                isExitingGame.current || isAnimatronicAttacking.current) {
+                return;
+            }
+
+            const key = event.key.toLowerCase();
+            const shortcuts: Record<string, string> = {
+                u: "bonnie",
+                i: "chica",
+                o: "foxy",
+                p: "freddy"
+            };
+            const selectedName = shortcuts[key];
+            if (!selectedName) return;
+
+            const animatronic = animatronics.find((character) => character.toString() === selectedName);
+            if (!animatronic || !animatronic.isActive() || animatronic.isAttacking()) return;
+
+            event.preventDefault();
+            animatronic.move();
+            camFeed.setCameraFeed(camFeed.getLastCam());
+        };
+
+        window.addEventListener("keydown", handleForceMove);
+        return () => window.removeEventListener("keydown", handleForceMove);
+    }, [animatronics, display, showExitConfirmation]);
+
     //game timer
     useEffect(() => {
         const interval = setInterval(() => {
@@ -465,6 +500,15 @@ export default function Game() {
                 rightSwitch={rightSwitch}
             />
         </Office>
+        {display === Pages.Game && (
+            <div className="animatronic-debug-controls" aria-label="Animatronic debug controls">
+                <span>DEBUG MOVE</span>
+                <span><kbd>U</kbd> BONNIE</span>
+                <span><kbd>I</kbd> CHICA</span>
+                <span><kbd>O</kbd> FOXY</span>
+                <span><kbd>P</kbd> FREDDY</span>
+            </div>
+        )}
     </div>
     );
 
