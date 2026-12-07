@@ -457,7 +457,7 @@ export default function Game() {
             </div>
         )}
         <CutsceneView night={night} />
-        <CameraView />
+        <CameraView animatronics={animatronics} />
         <GameHUD />
         <Office>
             <OfficeScene
