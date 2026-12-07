@@ -19,10 +19,10 @@ type MarkerGroup = {
 const CAMERA_ROOMS = new Set(["1A", "1B", "1C", "2A", "2B", "3", "4A", "4B", "5", "6", "7"]);
 
 const MARKER_IMAGES: Record<string, string> = {
-    bonnie: "/ASSETS/TEXTURES/OFFICE/office_bonnie.png",
-    chica: "/ASSETS/TEXTURES/OFFICE/office_chica.png",
-    foxy: "/ASSETS/TEXTURES/OFFICE/FOXY/1.png",
-    freddy: "/ASSETS/TEXTURES/OFFICE/office_freddy.png"
+    bonnie: "/ASSETS/TEXTURES/CAMERA/animatronic_markers/bonnie.svg",
+    chica: "/ASSETS/TEXTURES/CAMERA/animatronic_markers/chica.svg",
+    foxy: "/ASSETS/TEXTURES/CAMERA/animatronic_markers/foxy.svg",
+    freddy: "/ASSETS/TEXTURES/CAMERA/animatronic_markers/freddy.svg"
 };
 
 function getAnimatronicRoom(animatronic: Animatronic): string | null {
