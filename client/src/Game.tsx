@@ -545,15 +545,6 @@ export default function Game() {
                 rightSwitch={rightSwitch}
             />
         </Office>
-        {display === Pages.Game && (
-            <div className="animatronic-debug-controls" aria-label="Animatronic debug controls">
-                <span>DEBUG MOVE</span>
-                <span><kbd>U</kbd> BONNIE</span>
-                <span><kbd>I</kbd> CHICA</span>
-                <span><kbd>O</kbd> FOXY</span>
-                <span><kbd>P</kbd> FREDDY</span>
-            </div>
-        )}
     </div>
     );
 
