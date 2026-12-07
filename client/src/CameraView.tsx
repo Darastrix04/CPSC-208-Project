@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import camFeed from "./Camera";
 import { useGame } from "./GameContext";
 import audioHandler from "./SFX";
-import Animatronic from "./Animatronics/Animatronic";
+import type Animatronic from "./Animatronics/Animatronic";
 import Chicka from "./Animatronics/Chicka";
 import Foxy from "./Animatronics/Foxy";
 
