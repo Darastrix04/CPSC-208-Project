@@ -69,10 +69,16 @@ class Freddy extends Animatronic{
     private advancePosition(): void {
         const next = this.pos!.nextNode();
         const currentRoom = this.pos!.getName();
-        if(camFeed.getCamFeed("1A") === "ASSETS/TEXTURES/CAMERA/show_stage/show_stage_freddy.png") {
+        const stageFeed = camFeed.getCamFeed("1A") ?? "";
+        const freddyIsOnStage = stageFeed.includes("/show_stage_") &&
+            !stageFeed.endsWith("/show_stage_empty.png");
+
+        // Bonnie and Chica can change the stage image while Freddy is still there.
+        // Recognize every occupied stage composition, not only Freddy's solo image.
+        if (currentRoom === "1A" && freddyIsOnStage) {
             camFeed.updateCamFeed("1A", "ASSETS/TEXTURES/CAMERA/show_stage/show_stage_empty.png");
             this.pos = next;
-        } else if (camFeed.getCamFeed("1A") === "ASSETS/TEXTURES/CAMERA/show_stage/show_stage_empty.png") {
+        } else if (stageFeed === "ASSETS/TEXTURES/CAMERA/show_stage/show_stage_empty.png") {
             camFeed.updateCamEmpty(currentRoom);
             this.pos = next;
             if(this.getPos() === "rightDoor" || currentRoom === "rightDoor") {
