@@ -169,14 +169,17 @@ export default function CameraView({ animatronics }: { animatronics: Animatronic
                                     aria-label={`${group.characters.map((character) => character.name).join(", ")} in room ${group.room}`}
                                 >
                                     {group.characters.map((character) => (
-                                        <img
-                                            key={character.name}
-                                            className={`animatronic-map-marker marker-${character.name}`}
-                                            src={character.image}
-                                            alt={character.name}
-                                            title={character.name.charAt(0).toUpperCase() + character.name.slice(1)}
-                                            draggable={false}
-                                        />
+                                        <div className="animatronic-map-marker-card" key={character.name}>
+                                            <img
+                                                className={`animatronic-map-marker marker-${character.name}`}
+                                                src={character.image}
+                                                alt=""
+                                                draggable={false}
+                                            />
+                                            <span className={`animatronic-map-marker-name name-${character.name}`}>
+                                                {character.name.toUpperCase()}
+                                            </span>
+                                        </div>
                                     ))}
                                 </div>
                             ))}
