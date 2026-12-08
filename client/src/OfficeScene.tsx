@@ -22,14 +22,14 @@ export default function OfficeScene({leftSwitch, rightSwitch}: OfficeSceneProps)
                 src="/ASSETS/TEXTURES/OFFICE/switches/switch_left_door&light_off.png"
                 id="leftSwitch"
                 className="left-switch user-select-none"
-                onClick={(event) => leftSwitch.current?.checkClickPostion(event.clientX, event.clientY, false, isAtLeftDoor)}
+                onClick={(event) => leftSwitch.current?.checkClickPostion(event.clientX, event.clientY, true, isAtLeftDoor)}
                 draggable={false}
             />
             <img
                 src="/ASSETS/TEXTURES/OFFICE/switches/switch_right_door&light_off.png"
                 id="rightSwitch"
                 className="right-switch user-select-none"
-                onClick={(event) => rightSwitch.current?.checkClickPostion(event.clientX, event.clientY, false, isAtRightDoor)}
+                onClick={(event) => rightSwitch.current?.checkClickPostion(event.clientX, event.clientY, true, isAtRightDoor)}
                 draggable={false}
             />
             <img

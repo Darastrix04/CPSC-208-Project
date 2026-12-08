@@ -59,22 +59,26 @@ class Foxy extends Animatronic{
 
     public override move() {
         if(!camFeed.getIsUsingCam() && camFeed.getLastCam() !== "1C") {
-            this.position++;
-            switch(this.position) {
-                case 0: camFeed.updateCamFeed("1C", "ASSETS/TEXTURES/CAMERA/pirate_cove/pirate_cove_1.png");
-                break;
-                case 1: camFeed.updateCamFeed("1C", "ASSETS/TEXTURES/CAMERA/pirate_cove/pirate_cove_2.png");
-                break;
-                case 2: camFeed.updateCamFeed("1C", "ASSETS/TEXTURES/CAMERA/pirate_cove/pirate_cove_3.png")
-                break;
-                case 3: camFeed.updateCamFeed("1C", "ASSETS/TEXTURES/CAMERA/pirate_cove/pirate_cove_4.png")
-                break;
+            this.advancePosition();
         }
-        if(this.position === 4) {
+    }
+
+    // Debug-only movement ignores the normal camera-stalling rule.
+    public forceAdvance(): void {
+        this.advancePosition();
+    }
+
+    private advancePosition(): void {
+        this.position++;
+        switch(this.position) {
+            case 1: camFeed.updateCamFeed("1C", "ASSETS/TEXTURES/CAMERA/pirate_cove/pirate_cove_2.png"); break;
+            case 2: camFeed.updateCamFeed("1C", "ASSETS/TEXTURES/CAMERA/pirate_cove/pirate_cove_3.png"); break;
+            case 3: camFeed.updateCamFeed("1C", "ASSETS/TEXTURES/CAMERA/pirate_cove/pirate_cove_4.png"); break;
+        }
+        if(this.position >= 4) {
             camFeed.setFoxyRun(true);
         }
     }
-}
 
     public getPosition(): number {
         return this.position;

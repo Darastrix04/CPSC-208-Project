@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {Pages, usePage } from "./PageContext"
 import Animatronic from "./Animatronics/Animatronic";
 import { useGlobal } from "./GlobalContext";
@@ -19,6 +19,9 @@ import OfficeScene from "./OfficeScene";
     
 export default function Game() {
     const isAnimatronicAttacking = useRef(false);
+    const isExitingGame = useRef(false);
+    const staticAnimation = useRef<ReturnType<typeof setInterval> | null>(null);
+    const [showExitConfirmation, setShowExitConfirmation] = useState(false);
     const foxyDmg = useRef(1);
     const leftSwitch = useRef<DoorSwitch | null>(null);
     const rightSwitch = useRef<DoorSwitch | null>(null);
@@ -66,12 +69,87 @@ export default function Game() {
         }
     }, []);
 
+    // Listen for gameplay shortcuts anywhere in the browser window
+    useEffect(() => {
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape" && !event.repeat) {
+                event.preventDefault();
+                setShowExitConfirmation(true);
+                return;
+            }
+
+            if (event.key.toLowerCase() === "f") {
+                console.log("F key detected");
+                setHr(5);
+                setTime(88);
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            window.removeEventListener("keydown", handleKeyDown);
+        };
+    }, []);
     
-    
+    // Debug shortcuts: force the selected animatronic to attempt its next move.
+    useEffect(() => {
+        const handleForceMove = (event: KeyboardEvent) => {
+            const target = event.target as HTMLElement | null;
+            const isTyping = target?.tagName === "INPUT" ||
+                target?.tagName === "TEXTAREA" ||
+                target?.isContentEditable;
+
+            if (event.repeat || isTyping || display !== Pages.Game || showExitConfirmation ||
+                isExitingGame.current || isAnimatronicAttacking.current) {
+                return;
+            }
+
+            const key = event.key.toLowerCase();
+            const shortcuts: Record<string, string> = {
+                u: "bonnie",
+                i: "chica",
+                o: "foxy",
+                p: "freddy"
+            };
+            const selectedName = shortcuts[key];
+            if (!selectedName) return;
+
+            const animatronic = animatronics.find((character) => character.toString() === selectedName);
+            if (!animatronic || !animatronic.isActive() || animatronic.isAttacking()) return;
+
+            event.preventDefault();
+
+            // A second press at the attack position launches that character's death sequence.
+            const isAtAttackPosition =
+                (animatronic instanceof Bonnie && animatronic.getPos() === "leftDoor") ||
+                (animatronic instanceof Chicka && animatronic.getPos() === "leftDoor") ||
+                (animatronic instanceof Freddy && animatronic.getPos() === "rightDoor") ||
+                (animatronic instanceof Foxy && animatronic.getPosition() >= 4);
+
+            if (isAtAttackPosition) {
+                void forceAnimatronicDeath(animatronic);
+                return;
+            }
+
+            if (animatronic instanceof Foxy || animatronic instanceof Freddy) {
+                animatronic.forceAdvance();
+            } else {
+                animatronic.move();
+            }
+            camFeed.setCameraFeed(camFeed.getLastCam());
+        };
+
+        window.addEventListener("keydown", handleForceMove);
+        return () => window.removeEventListener("keydown", handleForceMove);
+    }, [animatronics, display, showExitConfirmation]);
+
     //game timer
     useEffect(() => {
         const interval = setInterval(() => {
-            setTime(time + 1);
+            if (!showExitConfirmation && !isExitingGame.current) {
+                setTime(time + 1);
+            }
         }, 1000);
         return () => clearInterval(interval);
     },);
@@ -84,6 +162,34 @@ export default function Game() {
     }, [battery]);
 
 
+
+
+    async function forceAnimatronicDeath(animatronic: Animatronic): Promise<void> {
+        if (isAnimatronicAttacking.current) return;
+        isAnimatronicAttacking.current = true;
+
+        if (camFeed.getIsUsingCam()) {
+            camFeed.close();
+            await pause(350);
+        }
+
+        // Open both doors so the showcase always reaches the jumpscare.
+        if (leftSwitch.current?.getIsDoorClosed()) leftSwitch.current.toggleDoor();
+        if (rightSwitch.current?.getIsDoorClosed()) rightSwitch.current.toggleDoor();
+
+        animatronic.attack();
+        const jumpscareDuration = animatronic instanceof Bonnie ? 880 :
+            animatronic instanceof Chicka ? 1280 :
+            animatronic instanceof Foxy ? 900 : 1400;
+        await pause(jumpscareDuration);
+        if (isExitingGame.current) return;
+
+        animateStatic();
+        await pause(7000);
+        if (isExitingGame.current) return;
+        onDeathCleanUp();
+        setDisplay(Pages.MainMenu);
+    }
 
 
     async function outOfPowerSequence() {
@@ -106,23 +212,29 @@ export default function Game() {
             rightSwitch.current.toggleDoor();
         }
         await pause(100);
+        if (isExitingGame.current) return;
         audioHandler.stopAllSFX();
         audioHandler.stopBackGround();
         audioHandler.playSFX(audioHandler.SFX.power_down);
         await pause(16000);
+        if (isExitingGame.current) return;
         audioHandler.playSFX(audioHandler.SFX.freddy_power_down);
         const jumpscare = document.getElementById("topLayer") as HTMLImageElement;
         for (let frame = 0; frame < 82; frame++) {
             jumpscare!.src = frame % 2 === 0 ? "/ASSETS/TEXTURES/OFFICE/office_freddy.png" : "/ASSETS/TEXTURES/OFFICE/office_dark.png";
             await pause(40 + Math.floor(Math.random() * 20));
+            if (isExitingGame.current) return;
         }
         await pause(5000);
+        if (isExitingGame.current) return;
         audioHandler.stopAllSFX();
         pause(Math.floor(Math.random() * 15));
         animatronics[3]?.attack();
         await pause(1400);
+        if (isExitingGame.current) return;
         animateStatic();
         await pause(7000);
+        if (isExitingGame.current) return;
         onDeathCleanUp();
         setDisplay(Pages.MainMenu);
     }
@@ -130,17 +242,20 @@ export default function Game() {
 
 
     async function foxyAttemptAttack(anim:Foxy, timeWait: number): Promise<void> {
-        audioHandler.playSFX(audioHandler.SFX.foxy_running);
-        await pause(2000);
+        await pause(1800);
+        if (isExitingGame.current) return;
         await pause(timeWait);
+        if (isExitingGame.current) return;
         if(!leftSwitch.current?.getIsDoorClosed()) {
             if(camFeed.getIsUsingCam()) {
                 camFeed.close();
             }
             anim.attack();
             await pause(900);
+            if (isExitingGame.current) return;
             animateStatic();
             await pause(7000);
+            if (isExitingGame.current) return;
             onDeathCleanUp();
             setDisplay(Pages.MainMenu);
         } else {
@@ -157,14 +272,17 @@ export default function Game() {
 
     async function freddyAttemptAttack(anim:Freddy, timeWait: number): Promise<void> {
         await pause(timeWait);
+        if (isExitingGame.current) return;
         if(!rightSwitch.current?.getIsDoorClosed()) {
             if(camFeed.getIsUsingCam()) {
                 camFeed.close();
             }
             anim.attack();
             await pause(1400);
+            if (isExitingGame.current) return;
             animateStatic();
             await pause(7000);
+            if (isExitingGame.current) return;
             onDeathCleanUp();
             setDisplay(Pages.MainMenu);
         } else {
@@ -180,13 +298,16 @@ export default function Game() {
     async function bonnieOrChicaAttemptAttack(anim:Bonnie | Chicka, timeWait: number): Promise<void> {
         if(!leftSwitch.current?.getIsDoorClosed()) {
             await pause(timeWait);
+            if (isExitingGame.current) return;
             if(camFeed.getIsUsingCam()) {
                 camFeed.close();
             }
             anim.attack();
             anim instanceof Bonnie ? await pause(880) : await pause(1280);
+            if (isExitingGame.current) return;
             animateStatic();
             await pause(7000);
+            if (isExitingGame.current) return;
             onDeathCleanUp();
             setDisplay(Pages.MainMenu);
         } else {
@@ -208,6 +329,25 @@ export default function Game() {
 
 
 
+    function returnToMainMenu() {
+        if (isExitingGame.current) return;
+        isExitingGame.current = true;
+        setShowExitConfirmation(false);
+
+        if (staticAnimation.current !== null) {
+            clearInterval(staticAnimation.current);
+            staticAnimation.current = null;
+        }
+        if (camFeed.getIsUsingCam()) {
+            camFeed.close();
+        }
+        camFeed.resetAllCams();
+        camFeed.setFoxyRun(false);
+        audioHandler.stopAllSFX();
+        audioHandler.stopBackGround();
+        setDisplay(Pages.MainMenu);
+    }
+
     function onDeathCleanUp() {
         camFeed.resetAllCams();
         audioHandler.stopAllSFX();
@@ -227,7 +367,7 @@ export default function Game() {
                 if (anim instanceof Foxy && anim.getPosition() >= 3 && !isAnimatronicAttacking.current) {
                 isAnimatronicAttacking.current = true;
                 camFeed.setFoxyRun(false);
-                foxyAttemptAttack(anim, camFeed.getFoxyRun() === false ? 1000 : 15000);
+                foxyAttemptAttack(anim, camFeed.getFoxyRun() === false ? 250 : 15000);
             }
             if (time % anim.getMoveInt()! === 0 && time != 0) {
 
@@ -322,29 +462,36 @@ export default function Game() {
         document.getElementById("HUD")?.setAttribute("style", "display: none;");
         document.getElementById("cutSceneText")?.setAttribute("style", "display: block;");
         document.getElementById("backgroundCutScene")?.setAttribute("style", "display: block;");
+        document.getElementById("cutSceneHr")!.textContent = "5 AM"
         audioHandler.playSFX(audioHandler.SFX.victory_bell);
         await pause(10000);
+        if (isExitingGame.current) return;
         document.getElementById("cutSceneHr")!.textContent = "6 AM"
         audioHandler.playSFX(audioHandler.SFX.victory_cheer);
         await pause(3000);
+        if (isExitingGame.current) return;
         if(night + 1 == 6) {
             document.getElementById("cutSceneText")?.setAttribute("style", "display: none;");
             document.getElementById("backgroundCutScene")?.setAttribute("src", "ASSETS/TEXTURES/CUTSCENE/good_ending.png");
-            document.getElementById("backGroundCutscene")?.classList.toggle("cut-scene-ease-in");
+            document.getElementById("backGroundCutscene")?.classList.add("cut-scene-ease-in");
             await pause(10000);
+            if (isExitingGame.current) return;
             setDisplay(Pages.MainMenu);
         }
-        document.getElementById("cutSceneText")?.classList.toggle("cut-scene-ease-out");
+        document.getElementById("cutSceneText")?.classList.remove("cut-scene-ease-out");
         document.getElementById("cutSceneHr")!.textContent = "12:00 AM"
         document.getElementById("cutSceneNightText")!.textContent = `night ${night + 1}`;
         await pause(5000);
+        if (isExitingGame.current) return;
         document.getElementById("cutSceneText")?.setAttribute("style", "display: none;");
         document.getElementById("cameraView")?.setAttribute("style", "display: block;");
         document.getElementById("HUD")?.setAttribute("style", "display: block;");
         document.getElementById("gameView")?.setAttribute("style", "display: block;");
         document.getElementById("backgroundCutScene")?.setAttribute("style", "display: none;");
-        setNight(night + 1);
-        if(maxNight < (night - 1)) {
+        if(night + 1 <= 5) {
+            setNight(night + 1);
+        }
+        if(maxNight < (night - 1) && maxNight < 6) {
             setMaxNight(night);
         } 
     };
@@ -358,7 +505,7 @@ export default function Game() {
         document.getElementById("HUD")?.setAttribute("style", "display:  none;");
         document.getElementById("cameraView")?.setAttribute("style", "display: none;");
         staticAnim.setAttribute("style", "display: block;")
-        const animationStatic = setInterval(() => {
+        staticAnimation.current = setInterval(() => {
         staticAnim.src = `/ASSETS/TEXTURES/STATIC/static_${frame}.png`;
         frame++;
         if (frame > 7) {
@@ -367,7 +514,8 @@ export default function Game() {
             if(repeatFrames === 0) {
                 staticAnim.src = "/ASSETS/TEXTURES/CUTSCENE/termination_ending.png";
                 audioHandler.stopAllSFX();
-                clearInterval(animationStatic);
+                clearInterval(staticAnimation.current!);
+                staticAnimation.current = null;
             }
         }
         }, 40);
@@ -375,25 +523,32 @@ export default function Game() {
     
     
     return (
-    // <div id="topLevel" onKeyDown={(event) => {
-    //     console.log("We made it");
-    //     if(event.key == "f") {
-    //         console.log("this works!")
-    //         setHr(6);
-    //     }
-    // }}>
-    <div id="topLevel" onKeyDown={() => alert("What the?")}>
-    <CutsceneView night={night} />
-    <CameraView />
-    <GameHUD />
-    <Office>
-        <OfficeScene
-            leftSwitch={leftSwitch}
-            rightSwitch={rightSwitch}
-        />
-    </Office>
+    <div id="game">
+        {showExitConfirmation && (
+            <div className="exit-confirmation-backdrop" role="presentation">
+                <div className="exit-confirmation" role="dialog" aria-modal="true" aria-labelledby="exitConfirmationTitle">
+                    <h2 id="exitConfirmationTitle">Return to Main Menu?</h2>
+                    <p>Your current progress in this night will be lost.</p>
+                    <div className="exit-confirmation-buttons">
+                        <button className="flat-button" onClick={() => setShowExitConfirmation(false)}>NO, KEEP PLAYING</button>
+                        <button className="flat-button" onClick={returnToMainMenu}>YES, RETURN TO MENU</button>
+                    </div>
+                </div>
+            </div>
+        )}
+        <CutsceneView night={night} />
+        <CameraView animatronics={animatronics} />
+        <GameHUD />
+        <Office>
+            <OfficeScene
+                leftSwitch={leftSwitch}
+                rightSwitch={rightSwitch}
+            />
+        </Office>
     </div>
     );
+
+    
 }
 
 

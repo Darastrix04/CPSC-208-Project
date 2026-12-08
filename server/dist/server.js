@@ -65,16 +65,19 @@ wsServer.on("connection", (observer) => {
                     break;
                 }
                 const lobby = activeLobbies.get(hostId);
-                if (lobby) {
-                    const hostSocket = activeLobbies.get(hostId)?.getHostWebSocket();
-                    lobby.addPlayer(pid, observer);
-                    if (hostSocket?.readyState === ws_1.WebSocket.OPEN) {
-                        hostSocket.send(`joined_${pid}`);
+                if (lobby?.getPlayer() == null) {
+                    if (lobby) {
+                        const hostSocket = activeLobbies.get(hostId)?.getHostWebSocket();
+                        lobby.addPlayer(pid, observer);
+                        if (hostSocket?.readyState === ws_1.WebSocket.OPEN) {
+                            hostSocket.send(`joined_${pid}`);
+                        }
+                        if (observer.readyState === ws_1.WebSocket.OPEN) {
+                            observer.send(`joined_${hostId}`);
+                        }
+                        console.log(`${pid} joined ${hostId}'s lobby`);
                     }
-                    if (observer.readyState === ws_1.WebSocket.OPEN) {
-                        observer.send(`joined_${hostId}`);
-                    }
-                    console.log(`${pid} joined ${hostId}'s lobby`);
+                    break;
                 }
                 break;
             }

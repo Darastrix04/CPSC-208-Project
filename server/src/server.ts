@@ -69,6 +69,7 @@ wsServer.on("connection", (observer: WebSocket) => { //observer registration
                     break;
                 }
                 const lobby = activeLobbies.get(hostId);
+                if(lobby?.getPlayer() == null) {
                 if (lobby) {
                     const hostSocket = activeLobbies.get(hostId)?.getHostWebSocket();
                     lobby.addPlayer(pid, observer);
@@ -79,6 +80,8 @@ wsServer.on("connection", (observer: WebSocket) => { //observer registration
                         observer.send(`joined_${hostId}`);
                     }
                     console.log(`${pid} joined ${hostId}'s lobby`);
+                }
+                break;
                 }
                 break;
             }
