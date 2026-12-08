@@ -107,29 +107,29 @@ class Camera {
                     break;
                 case "2B":
                     cameraName.src = "ASSETS/TEXTURES/CAMERA/camera_names/w_hall_corner_text.png";
-                    switch (Math.floor(Math.random() * 10)) {
-                        case 0:
-                            this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/w_hall_corner/w_hall_corner_spooky.png");
-                            break;
-                        default:
-                            this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/w_hall_corner/w_hall_corner_empty.png");
-                    }
+                    // switch (Math.floor(Math.random() * 10)) {
+                    //     case 0:
+                    //         this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/w_hall_corner/w_hall_corner_spooky.png");
+                    //         break;
+                    //     default:
+                    //         this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/w_hall_corner/w_hall_corner_empty.png");
+                    // }
                     break;
                 case "3":
                     cameraName.src = "ASSETS/TEXTURES/CAMERA/camera_names/supply_closet_text.png";
                     break;
                 case "4A":
                     cameraName.src = "ASSETS/TEXTURES/CAMERA/camera_names/east_hall_text.png";
-                    switch (Math.floor(Math.random() * 10)) {
-                        case 0: 
-                            this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/east_hall/east_hall_spooky_1.png");
-                            break;
-                        case 1:
-                            this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/east_hall/east_hall_spooky_2.png");
-                            break;
-                        default:
-                            this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/east_hall/east_hall_empty.png");
-                    }
+                    // switch (Math.floor(Math.random() * 10)) {
+                    //     case 0: 
+                    //         this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/east_hall/east_hall_spooky_1.png");
+                    //         break;
+                    //     case 1:
+                    //         this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/east_hall/east_hall_spooky_2.png");
+                    //         break;
+                    //     default:
+                    //         this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/east_hall/east_hall_empty.png");
+                    // }
                     break;
                 case "4B":
                     cameraName.src = "ASSETS/TEXTURES/CAMERA/camera_names/e_hall_corner_text.png";
@@ -152,13 +152,13 @@ class Camera {
                     break;
                 case "5":
                     cameraName.src = "ASSETS/TEXTURES/CAMERA/camera_names/backstage_text.png";
-                    switch (Math.floor(Math.random() * 10)) {
-                        case 0:
-                            this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/backstage/backstage_spooky.png");
-                            break;
-                        default:
-                            this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/backstage/backstage_empty.png");
-                    }
+                    // switch (Math.floor(Math.random() * 10)) {
+                    //     case 0:
+                    //         this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/backstage/backstage_spooky.png");
+                    //         break;
+                    //     default:
+                    //         this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/backstage/backstage_empty.png");
+                    // }
                     break;
                 case "6":
                     cameraName.src = "ASSETS/TEXTURES/CAMERA/camera_names/kitchen_text.png";

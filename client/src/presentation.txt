@@ -1,0 +1,30 @@
+   [Isaac]
+   Announce the Title and our Team Members
+   Go Into the Options menu
+    - show current night & night selector
+    - show off the working volume function
+    - show the 3 difficulty settings select hard and piviot to the main game
+
+    [Lukas]
+   New game
+    - discuss cutscene lore behind the game while cutscene is playing/ phonecall
+    show animatronic progression either natually or force move andsee on cameras
+    explain how to win and how you lose
+    explain lore of game and newspapers
+    introduce them and the game mechanics (doors, cameras, lights, battery)
+    force one night victory
+
+    [antonio]
+    go back to options and show night selector
+    this allows you to show a funtional contiue button
+
+    [aaron]
+    explaining further them and the game mechanics (doors, cameras, lights, battery)
+    force night 5 ending
+    use dev tool to showcase proof of movement
+    show every death (including running out of power)
+
+    [Kolby]
+    Multiplayer
+    showcase lobby and have two people connect to it 
+    explain future goals and plans

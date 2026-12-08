@@ -8,7 +8,7 @@ export default function Options() {
     const {setDisplay} = usePage();
     const {night, setNight, difficulty, setDifficulty, setVolume, volume, maxNight} = useGlobal();
     const [selectedNight, setSelectedNight] = useState<number>();
-    const nightArray: number[] = [];
+    let nightArray: number[] = [];
     for (let i = 1; i <= maxNight; i++) {
         nightArray.push(i);
     }
@@ -35,7 +35,7 @@ export default function Options() {
                     setNight(selectedNight as number); 
                 }
                 setDisplay(Pages.MainMenu);}}>{'<'}</button>Options</div>
-            <div className="settingsText">CURRENT NIGHT: {night}</div>
+            <div className="settingsText">CURRENT NIGHT: {selectedNight === undefined ? night : selectedNight}</div>
             <div className='settingsText'>
                 <div>Difficulty: {difficulty}
                     <button className='flat-button mx-3' onClick={() => {setDifficulty('easy'); audioHandler.playSFX(audioHandler.SFX.click);}}>easy</button>
@@ -68,15 +68,18 @@ export default function Options() {
                                 </button>
                             ))}
                             </div>
-                            <div className="text-light my-3">
-                                Selected Night: {selectedNight}
-                            </div>
                             </div>
                             </div>
             <div className='settingsText'>
                 <button className='delete-button' onClick={() => {
                     if (window.confirm("Are you sure you want to delete your save?")) {
                         localStorage.removeItem("save");
+                        setSelectedNight(1);
+                        let tempArray: number[] = []
+                        nightArray = tempArray;
+                        for (let i = 1; i <= selectedNight!; i++) {
+                            nightArray.push(i);
+                        }
                         }
                     }
                     }>DELETE SAVE DATA</button>

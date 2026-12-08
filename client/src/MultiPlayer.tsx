@@ -128,9 +128,11 @@ export default function MultiPlayer({children}: MultiPlayer) {
                     setSelectedLobby(null);
                 break;
                 case "joined":
-                        setOtherPlayer(messageParts[1]);
                         if(pid !== messageParts[1]) {
                             setSelectedLobby(messageParts[1]!);
+                        }
+                        if(otherPlayer === null) {
+                            setOtherPlayer(messageParts[1]);
                         }
                         break;
                 break;

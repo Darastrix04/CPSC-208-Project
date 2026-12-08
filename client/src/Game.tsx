@@ -81,7 +81,7 @@ export default function Game() {
             if (event.key.toLowerCase() === "f") {
                 console.log("F key detected");
                 setHr(5);
-                setTime(88);
+                setTime(89);
             }
         };
 
@@ -488,12 +488,10 @@ export default function Game() {
         document.getElementById("HUD")?.setAttribute("style", "display: block;");
         document.getElementById("gameView")?.setAttribute("style", "display: block;");
         document.getElementById("backgroundCutScene")?.setAttribute("style", "display: none;");
-        if(night + 1 <= 5) {
+        if(night + 1 <= 4) {
             setNight(night + 1);
+            setMaxNight(night + 1);
         }
-        if(maxNight < (night - 1) && maxNight < 6) {
-            setMaxNight(night);
-        } 
     };
 
     const animateStatic = () => {

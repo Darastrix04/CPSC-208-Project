@@ -7,6 +7,7 @@
 		"compile": "tsc",
 		"serve": "node ./dist/server.js",
 		"compile-serve": "tsc && node ./dist/server.js",
+		"start": "npm run compile-serve",
 		"dev": "node ./node_modules/nodemon/bin/nodemon.js -e ts --exec \"npm run compile-serve\""
 	},
 	"devDependencies": {

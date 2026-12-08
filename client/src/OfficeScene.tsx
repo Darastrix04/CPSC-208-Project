@@ -1,5 +1,5 @@
 
-import {type RefObject } from "react";
+import {useEffect, type RefObject } from "react";
 import DoorSwitch from "./DoorSwitch";
 import { useGame } from "./GameContext";
 
