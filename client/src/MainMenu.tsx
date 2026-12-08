@@ -17,11 +17,13 @@ function MainMenu() {
             sfx.volume = volume / 100;
         });
         audioHandler.playSFX(audioHandler.SFX.main_menu);
-    }, []);
+    }, []); 
+
+    const temp = () => alert("What the?");
 
     
     return (
-        <>
+        <div id="test" onKeyDown={temp}>
         <div id="cutSceneText" className="cut-scene-text">
             <div>12:00 AM</div>
             <div>1st Night</div>
@@ -31,8 +33,8 @@ function MainMenu() {
         <video className="background-video" id="backGroundVideo" autoPlay loop playsInline muted>
                 <source src="ASSETS/VIDEOS/main_menu_background.mp4" type="video/mp4" />                                       {/* BACKGROUND VIDEO */}  
         </video>
-        <div className="main-menu" id="mainMenu">
-            <div id="title" className="h1 title ms-4 text-white">
+        <div className="main-menu" id="mainMenu" onKeyDown={temp}>
+            <div id="title" className="h1 title ms-4 text-white" onKeyDown={temp}>
                 Five Nights at Freddy's                                                                                    {/*TITLE*/}
             </div>
             <div className="align-menu-button">
@@ -72,7 +74,7 @@ function MainMenu() {
             </div>
             </div>
             
-        </>
+        </div>
     );
 }
 

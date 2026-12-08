@@ -72,10 +72,6 @@ export default function Options() {
                 <button className='delete-button' onClick={() => {
                     if (window.confirm("Are you sure you want to delete your save?")) {
                         localStorage.removeItem("save");
-                        setNight(1);
-                        setDifficulty("normal");
-                        setVolume(100);
-                        audioHandler.playSFX(audioHandler.SFX.click);
                         }
                     }
                     }>DELETE SAVE DATA</button>
