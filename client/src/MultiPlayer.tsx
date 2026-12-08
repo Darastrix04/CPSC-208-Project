@@ -30,6 +30,7 @@ export default function MultiPlayer({children}: MultiPlayer) {
 	}
 
     const createLobby = () => {
+        setSelectedLobby(pid);
         sendMessage(`createLobby_${pid}`);
     }
 
@@ -122,17 +123,20 @@ export default function MultiPlayer({children}: MultiPlayer) {
                     setLobbies(previous => [...previous, messageParts[1] as string]);
                 break;
                 case "leftLobby":
-                    console.log(`${pid} got someoneLeft Lobby`)
+                    console.log(`${pid} Left Lobby`)
                     setOtherPlayer(null);
-                    if(selectedLobby === messageParts[1]) {
-                        setSelectedLobby(null);
-                    }
+                    setSelectedLobby(null);
                 break;
                 case "joined":
-                    if(pid !== messageParts[1]) {
-                        setSelectedLobby(messageParts[1] as string);
-                    } else {
                         setOtherPlayer(messageParts[1]);
+                        if(pid !== messageParts[1]) {
+                            setSelectedLobby(messageParts[1]!);
+                        }
+                        break;
+                break;
+                case "attempted":
+                    if(messageParts[1] === "join") {
+                        window.alert(`Attempted to join ${messageParts[2]?.slice(4,10)}. However, the lobby is full.`);
                     }
                 break;
             }
@@ -241,7 +245,6 @@ export default function MultiPlayer({children}: MultiPlayer) {
                 }}>RELOAD</button>
                 <button className="h2 mx-5 text-white flat-button" id="newGameButton" onClick={() => {
                     createLobby();
-                    setSelectedLobby(pid);
                 }}>CREATE LOBBY</button>
             </div>
             </div>

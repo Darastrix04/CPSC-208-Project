@@ -65,12 +65,9 @@ wsServer.on("connection", (observer: WebSocket) => { //observer registration
             break;
             case "joinLobby": {
                 const hostId = MessageParts[2];
-                if (!pid || !hostId) {
-                    break;
-                }
                 const lobby = activeLobbies.get(hostId);
-                if(lobby?.getPlayer() == null) {
-                if (lobby) {
+                if(lobby) {
+                if (lobby?.getPlayer() === null) {
                     const hostSocket = activeLobbies.get(hostId)?.getHostWebSocket();
                     lobby.addPlayer(pid, observer);
                     if (hostSocket?.readyState === WebSocket.OPEN) {
@@ -80,9 +77,10 @@ wsServer.on("connection", (observer: WebSocket) => { //observer registration
                         observer.send(`joined_${hostId}`);
                     }
                     console.log(`${pid} joined ${hostId}'s lobby`);
+                } else {
+                    observer.send(`attempted_join_${hostId}`);
                 }
-                break;
-                }
+            }
                 break;
             }
             case "leaveLobby":

@@ -61,12 +61,9 @@ wsServer.on("connection", (observer) => {
                 break;
             case "joinLobby": {
                 const hostId = MessageParts[2];
-                if (!pid || !hostId) {
-                    break;
-                }
                 const lobby = activeLobbies.get(hostId);
-                if (lobby?.getPlayer() == null) {
-                    if (lobby) {
+                if (lobby) {
+                    if (lobby?.getPlayer() === null) {
                         const hostSocket = activeLobbies.get(hostId)?.getHostWebSocket();
                         lobby.addPlayer(pid, observer);
                         if (hostSocket?.readyState === ws_1.WebSocket.OPEN) {
@@ -77,7 +74,9 @@ wsServer.on("connection", (observer) => {
                         }
                         console.log(`${pid} joined ${hostId}'s lobby`);
                     }
-                    break;
+                    else {
+                        observer.send(`attempted_join_${hostId}`);
+                    }
                 }
                 break;
             }
