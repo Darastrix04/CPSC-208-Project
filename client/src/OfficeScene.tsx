@@ -14,8 +14,8 @@ export default function OfficeScene({leftSwitch, rightSwitch}: OfficeSceneProps)
     return (
         <>
             <img className="scene-office" id="topLayer" src="/ASSETS/TEXTURES/OFFICE/office_top_layer.png" draggable={false}/>
-            <img className="scene-office office-light-layer" id="leftLightLayer" src="/ASSETS/TEXTURES/OFFICE/office_top_layer.png" draggable={false}/>
-            <img className="scene-office office-light-layer" id="rightLightLayer" src="/ASSETS/TEXTURES/OFFICE/office_top_layer.png" draggable={false}/>
+            <img className="scene-office office-light-layer" id="leftLightLayer" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" draggable={false}/>
+            <img className="scene-office office-light-layer" id="rightLightLayer" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" draggable={false}/>
             <img
                 src="/ASSETS/TEXTURES/OFFICE/switches/switch_left_door&light_off.png"
                 id="leftSwitch"
