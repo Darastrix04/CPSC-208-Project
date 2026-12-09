@@ -427,9 +427,13 @@ export default function Game() {
                     camFeed.setCameraFeed(camFeed.getLastCam());
                 }
                 if (anim instanceof Bonnie) {
-                    setAtLeftDoor(anim.getPos() === "leftDoor" && anim.getLastTurnAtDoor());
+                    const atLeftDoor = anim.getPos() === "leftDoor" && anim.getLastTurnAtDoor();
+                    setAtLeftDoor(atLeftDoor);
+                    leftSwitch.current?.refreshLight(atLeftDoor);
                 } else if (anim instanceof Chicka) {
-                    setAtRightDoor(anim.getPos() === "rightDoor" && anim.getLastTurnAtDoor());
+                    const atRightDoor = anim.getPos() === "rightDoor" && anim.getLastTurnAtDoor();
+                    setAtRightDoor(atRightDoor);
+                    rightSwitch.current?.refreshLight(atRightDoor);
                 }
             }
         }
