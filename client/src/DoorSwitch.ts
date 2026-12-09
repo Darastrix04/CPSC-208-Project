@@ -75,6 +75,10 @@ export default class DoorSwitch {
         this.isLightOn = !this.isLightOn;
     }
 
+    public refreshLight(isAtDoor: boolean): void {
+        this.light.refresh(isAtDoor);
+    }
+
     public toggleSwitch() {
         const basedLinePath = "/ASSETS/TEXTURES/OFFICE/switches/switch_"
             if (this.isLightOn && this.isDoorClosed) {
