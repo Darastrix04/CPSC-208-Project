@@ -3,6 +3,7 @@ import audioHandler from "./SFX";
 export default class Light {
     private isOn: boolean = false;
     private side: string;
+    private wasAtDoor: boolean = false;
 
 
     constructor(side: string) {
@@ -19,7 +20,8 @@ export default class Light {
 
     private lightOn(isAtDoor: boolean): void {
         audioHandler.playSFX(audioHandler.SFX.light);
-        this.updateImage(isAtDoor);
+        this.updateImage(isAtDoor, true);
+        this.wasAtDoor = isAtDoor;
         this.isOn = true;
     }
 
@@ -27,20 +29,21 @@ export default class Light {
     // an animatronic arrives or retreats.
     public refresh(isAtDoor: boolean): void {
         if (this.isOn) {
-            this.updateImage(isAtDoor);
+            this.updateImage(isAtDoor, isAtDoor && !this.wasAtDoor);
+            this.wasAtDoor = isAtDoor;
         }
     }
 
-    private updateImage(isAtDoor: boolean): void {
+    private updateImage(isAtDoor: boolean, playRevealSound: boolean = false): void {
         if (this.side === "left") {
             if (isAtDoor) {
-                audioHandler.playSFX(audioHandler.SFX.light_jumpscare);
+                if (playRevealSound) audioHandler.playSFX(audioHandler.SFX.light_jumpscare);
                 document.getElementById("topLayer")!.setAttribute("src", "ASSETS/TEXTURES/OFFICE/office_bonnie.png");
             } else {
                 document.getElementById("topLayer")!.setAttribute("src", "ASSETS/TEXTURES/OFFICE/office_left_empty.png");
             }
         } else if (isAtDoor) {
-            audioHandler.playSFX(audioHandler.SFX.light_jumpscare);
+            if (playRevealSound) audioHandler.playSFX(audioHandler.SFX.light_jumpscare);
             document.getElementById("topLayer")!.setAttribute("src", "ASSETS/TEXTURES/OFFICE/office_chica.png");
         } else {
             document.getElementById("topLayer")!.setAttribute("src", "ASSETS/TEXTURES/OFFICE/office_right_empty.png");
@@ -51,6 +54,7 @@ export default class Light {
         audioHandler.stopSFX(audioHandler.SFX.light);
         document.getElementById("topLayer")!.setAttribute("src", `/ASSETS/TEXTURES/OFFICE/office_top_layer.png`);
         this.isOn = false;
+        this.wasAtDoor = false;
     }
 
     public getIsOn(): boolean {
