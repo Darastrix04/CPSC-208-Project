@@ -72,6 +72,11 @@ class Freddy extends Animatronic{
         if(camFeed.getCamFeed("1A") === "ASSETS/TEXTURES/CAMERA/show_stage/show_stage_freddy.png") {
             camFeed.updateCamFeed("1A", "ASSETS/TEXTURES/CAMERA/show_stage/show_stage_empty.png");
             this.pos = next;
+            // Freddy's first move must populate the destination feed too. This is
+            // cached even if the player is watching a different camera.
+            if (!camFeed.isOccupied(next.getName())) {
+                camFeed.updateCamFeed(next.getName(), next.getSrc());
+            }
         } else if (camFeed.getCamFeed("1A") === "ASSETS/TEXTURES/CAMERA/show_stage/show_stage_empty.png") {
             camFeed.updateCamEmpty(currentRoom);
             this.pos = next;
