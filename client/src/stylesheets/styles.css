@@ -515,3 +515,8 @@
     z-index: 1;
     pointer-events: none;
 }
+
+/* Keep both clickable control images above the light overlays. */
+.left-switch, .right-switch {
+    z-index: 40;
+}
