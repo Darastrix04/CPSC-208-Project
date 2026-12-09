@@ -310,13 +310,13 @@ export default function Game() {
             if (doorSwitch?.getIsDoorClosed()) {
                 anim.toggleAttacking();
                 if (isBonnie) {
-                    anim.forceMove("2B");
+                    anim.move(); // Leaving the door resets the staged-at-door state.
                     anim.forceMove("2A");
                     anim.forceMove("1B");
                     setAtLeftDoor(false);
                     console.log("Bonnie was blocked at the left door and retreated");
                 } else {
-                    anim.forceMove("4B");
+                    anim.move(); // Leaving the door resets the staged-at-door state.
                     anim.forceMove("4A");
                     setAtRightDoor(false);
                     console.log("Chica was blocked at the right door and retreated");
@@ -335,12 +335,12 @@ export default function Game() {
         if (doorSwitch?.getIsDoorClosed()) {
             anim.toggleAttacking();
             if (isBonnie) {
-                anim.forceMove("2B");
+                anim.move(); // Leaving the door resets the staged-at-door state.
                 anim.forceMove("2A");
                 anim.forceMove("1B");
                 setAtLeftDoor(false);
             } else {
-                anim.forceMove("4B");
+                anim.move(); // Leaving the door resets the staged-at-door state.
                 anim.forceMove("4A");
                 setAtRightDoor(false);
             }
