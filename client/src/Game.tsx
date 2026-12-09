@@ -364,10 +364,12 @@ export default function Game() {
         //Animatronic Movement and Attacking
         animatronics.forEach(anim => {
             if(anim.isActive()) {
-                if (anim instanceof Foxy && anim.getPosition() >= 3 && !isAnimatronicAttacking.current) {
+                if (anim instanceof Foxy && anim.getPosition() >= 4 && !isAnimatronicAttacking.current) {
+                // Position 4 is Foxy's run stage. Keep the run flag set so
+                // selecting camera 2A can play the hallway animation.
                 isAnimatronicAttacking.current = true;
-                camFeed.setFoxyRun(false);
-                foxyAttemptAttack(anim, camFeed.getFoxyRun() === false ? 250 : 15000);
+                const runDelay = camFeed.getFoxyRun() ? 15000 : 250;
+                foxyAttemptAttack(anim, runDelay);
             }
             if (time % anim.getMoveInt()! === 0 && time != 0) {
 

@@ -86,6 +86,9 @@ class Foxy extends Animatronic{
 
     public setPosition(pos:number) {
         this.position = pos;
+        if (pos === 0) {
+            camFeed.setFoxyRun(false);
+        }
     }
 
     override aiReaval(hr: number): void {
