@@ -314,11 +314,13 @@ export default function Game() {
                     anim.forceMove("2A");
                     anim.forceMove("1B");
                     setAtLeftDoor(false);
+                    leftSwitch.current?.refreshLight(false);
                     console.log("Bonnie was blocked at the left door and retreated");
                 } else {
                     anim.move(); // Leaving the door resets the staged-at-door state.
                     anim.forceMove("4A");
                     setAtRightDoor(false);
+                    rightSwitch.current?.refreshLight(false);
                     console.log("Chica was blocked at the right door and retreated");
                 }
                 isAnimatronicAttacking.current = false;
@@ -339,10 +341,12 @@ export default function Game() {
                 anim.forceMove("2A");
                 anim.forceMove("1B");
                 setAtLeftDoor(false);
+                leftSwitch.current?.refreshLight(false);
             } else {
                 anim.move(); // Leaving the door resets the staged-at-door state.
                 anim.forceMove("4A");
                 setAtRightDoor(false);
+                rightSwitch.current?.refreshLight(false);
             }
             isAnimatronicAttacking.current = false;
             return;
