@@ -42,7 +42,7 @@ class Chicka extends Animatronic{
         const room4A = new MoveNode("4A", "ASSETS/TEXTURES/CAMERA/east_hall/east_hall_chica.png");
         const room6 = new MoveNode("6", "ASSETS/SFX/cameras/kitchen/sfx_fumbling_kitchen_short.mp3");
         const room4B = new MoveNode("4B", "ASSETS/TEXTURES/CAMERA/e_hall_corner/e_hall_corner_chica_1.png");
-        const rightDoor = new MoveNode("leftDoor", "");
+        const rightDoor = new MoveNode("rightDoor", "");
         room1A.addNode(room1B);
         room7.addNode(room1B, room6, room4A);
         room1B.addNode(room7, room6, room4A);
