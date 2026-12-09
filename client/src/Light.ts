@@ -19,26 +19,33 @@ export default class Light {
 
     private lightOn(isAtDoor: boolean): void {
         audioHandler.playSFX(audioHandler.SFX.light);
-        switch (this.side) {
-            case "left":
-                if (isAtDoor) {
-                    audioHandler.playSFX(audioHandler.SFX.light_jumpscare);
-                    document.getElementById("topLayer")!.setAttribute("src", "ASSETS/TEXTURES/OFFICE/office_bonnie.png");
-                } else {
-                    document.getElementById("topLayer")!.setAttribute("src", "ASSETS/TEXTURES/OFFICE/office_left_empty.png");
-                }
-                break;
-                case "right":
-                    if (isAtDoor) {
-                        audioHandler.playSFX(audioHandler.SFX.light_jumpscare);
-                        document.getElementById("topLayer")!.setAttribute("src", "ASSETS/TEXTURES/OFFICE/office_chica.png");
-                    } else {
-                        document.getElementById("topLayer")!.setAttribute("src", "ASSETS/TEXTURES/OFFICE/office_right_empty.png");
-                    }
-                    break;
-                }
-                this.isOn = true;
+        this.updateImage(isAtDoor);
+        this.isOn = true;
+    }
+
+    // Keep the doorway image synchronized if the light was already on when
+    // an animatronic arrives or retreats.
+    public refresh(isAtDoor: boolean): void {
+        if (this.isOn) {
+            this.updateImage(isAtDoor);
+        }
+    }
+
+    private updateImage(isAtDoor: boolean): void {
+        if (this.side === "left") {
+            if (isAtDoor) {
+                audioHandler.playSFX(audioHandler.SFX.light_jumpscare);
+                document.getElementById("topLayer")!.setAttribute("src", "ASSETS/TEXTURES/OFFICE/office_bonnie.png");
+            } else {
+                document.getElementById("topLayer")!.setAttribute("src", "ASSETS/TEXTURES/OFFICE/office_left_empty.png");
             }
+        } else if (isAtDoor) {
+            audioHandler.playSFX(audioHandler.SFX.light_jumpscare);
+            document.getElementById("topLayer")!.setAttribute("src", "ASSETS/TEXTURES/OFFICE/office_chica.png");
+        } else {
+            document.getElementById("topLayer")!.setAttribute("src", "ASSETS/TEXTURES/OFFICE/office_right_empty.png");
+        }
+    }
 
     private lightOff(isAtDoor: boolean): void {
         audioHandler.stopSFX(audioHandler.SFX.light);
