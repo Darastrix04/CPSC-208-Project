@@ -10,9 +10,14 @@ export default class Light {
         this.side = side;
     }
 
+    private getLayer(): HTMLImageElement {
+        const layerId = this.side === "left" ? "leftLightLayer" : "rightLightLayer";
+        return document.getElementById(layerId) as HTMLImageElement;
+    }
+
     public toggleLight(isAtDoor: boolean): void {
         if(this.isOn) {
-            this.lightOff(isAtDoor);
+            this.lightOff();
         } else {
             this.lightOn(isAtDoor);
         }
@@ -25,8 +30,8 @@ export default class Light {
         this.isOn = true;
     }
 
-    // Keep the doorway image synchronized if the light was already on when
-    // an animatronic arrives or retreats.
+    // Keep this side's doorway image synchronized if an animatronic arrives
+    // or retreats while its light is already on.
     public refresh(isAtDoor: boolean): void {
         if (this.isOn) {
             this.updateImage(isAtDoor, isAtDoor && !this.wasAtDoor);
@@ -35,24 +40,26 @@ export default class Light {
     }
 
     private updateImage(isAtDoor: boolean, playRevealSound: boolean = false): void {
+        const layer = this.getLayer();
         if (this.side === "left") {
             if (isAtDoor) {
                 if (playRevealSound) audioHandler.playSFX(audioHandler.SFX.light_jumpscare);
-                document.getElementById("topLayer")!.setAttribute("src", "ASSETS/TEXTURES/OFFICE/office_bonnie.png");
+                layer.setAttribute("src", "/ASSETS/TEXTURES/OFFICE/office_bonnie.png");
             } else {
-                document.getElementById("topLayer")!.setAttribute("src", "ASSETS/TEXTURES/OFFICE/office_left_empty.png");
+                layer.setAttribute("src", "/ASSETS/TEXTURES/OFFICE/office_left_empty.png");
             }
         } else if (isAtDoor) {
             if (playRevealSound) audioHandler.playSFX(audioHandler.SFX.light_jumpscare);
-            document.getElementById("topLayer")!.setAttribute("src", "ASSETS/TEXTURES/OFFICE/office_chica.png");
+            layer.setAttribute("src", "/ASSETS/TEXTURES/OFFICE/office_chica.png");
         } else {
-            document.getElementById("topLayer")!.setAttribute("src", "ASSETS/TEXTURES/OFFICE/office_right_empty.png");
+            layer.setAttribute("src", "/ASSETS/TEXTURES/OFFICE/office_right_empty.png");
         }
     }
 
-    private lightOff(isAtDoor: boolean): void {
+    private lightOff(): void {
         audioHandler.stopSFX(audioHandler.SFX.light);
-        document.getElementById("topLayer")!.setAttribute("src", `/ASSETS/TEXTURES/OFFICE/office_top_layer.png`);
+        // Reset only this side. The other light's image remains untouched.
+        this.getLayer().setAttribute("src", "/ASSETS/TEXTURES/OFFICE/office_top_layer.png");
         this.isOn = false;
         this.wasAtDoor = false;
     }
