@@ -208,7 +208,9 @@ class Camera {
 
     public updateCamFeed(cam: string, src: string) {
         this.cameras.set(cam, src);
-        if(cam === this.lastCam && cam !== "1A") {
+        // Always cache the new image, even when this camera is not being viewed.
+        // If it is the active camera, refresh the monitor immediately as well.
+        if (cam === this.lastCam) {
             this.setCameraFeed(cam);
         }
     }
@@ -227,7 +229,8 @@ class Camera {
 
 
     public updateCamEmpty(cam: string) {
-        this.cameras.set(cam, this.emptyCameras.get(cam)!);
+        // Clearing a room must update its cached feed even when it is off-screen.
+        this.updateCamFeed(cam, this.emptyCameras.get(cam)!);
     }
     public getLastCam(): string {
         return this.lastCam;

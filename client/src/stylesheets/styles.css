@@ -510,3 +510,28 @@
 .exit-confirmation-buttons button:hover {
     background: #333;
 }
+
+/* Each office light gets its own full-size image layer so the two
+   transparent side-specific light images can be visible simultaneously. */
+.office-light-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Each light image contains pixels for the full office canvas. Clip it to
+   its own half so its dark/opposite-side pixels cannot hide the other light. */
+#leftLightLayer {
+    clip-path: inset(0 50% 0 0);
+}
+
+#rightLightLayer {
+    clip-path: inset(0 0 0 50%);
+}
+
+/* Keep both clickable control images above the light overlays. */
+.left-switch, .right-switch {
+    z-index: 40;
+}

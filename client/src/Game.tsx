@@ -123,7 +123,7 @@ export default function Game() {
             // A second press at the attack position launches that character's death sequence.
             const isAtAttackPosition =
                 (animatronic instanceof Bonnie && animatronic.getPos() === "leftDoor") ||
-                (animatronic instanceof Chicka && animatronic.getPos() === "leftDoor") ||
+                (animatronic instanceof Chicka && animatronic.getPos() === "rightDoor") ||
                 (animatronic instanceof Freddy && animatronic.getPos() === "rightDoor") ||
                 (animatronic instanceof Foxy && animatronic.getPosition() >= 4);
 
@@ -295,36 +295,77 @@ export default function Game() {
 
 
 
-    async function bonnieOrChicaAttemptAttack(anim:Bonnie | Chicka, timeWait: number): Promise<void> {
-        if(!leftSwitch.current?.getIsDoorClosed()) {
-            await pause(timeWait);
+    async function bonnieOrChicaAttemptAttack(anim:Bonnie | Chicka): Promise<void> {
+        const isBonnie = anim instanceof Bonnie;
+        const doorSwitch = isBonnie ? leftSwitch.current : rightSwitch.current;
+
+        // Give the player a real staging window to spot the animatronic with
+        // the matching office light and close the correct door.
+        const stagingDuration = 20000;
+        const stagingStartedAt = Date.now();
+
+        while (Date.now() - stagingStartedAt < stagingDuration) {
             if (isExitingGame.current) return;
-            if(camFeed.getIsUsingCam()) {
-                camFeed.close();
+
+            if (doorSwitch?.getIsDoorClosed()) {
+                anim.toggleAttacking();
+                if (isBonnie) {
+                    anim.move(); // Leaving the door resets the staged-at-door state.
+                    anim.forceMove("2A");
+                    anim.forceMove("1B");
+                    setAtLeftDoor(false);
+                    leftSwitch.current?.refreshLight(false);
+                    console.log("Bonnie was blocked at the left door and retreated");
+                } else {
+                    anim.move(); // Leaving the door resets the staged-at-door state.
+                    anim.forceMove("4A");
+                    setAtRightDoor(false);
+                    rightSwitch.current?.refreshLight(false);
+                    console.log("Chica was blocked at the right door and retreated");
+                }
+                isAnimatronicAttacking.current = false;
+                return;
             }
-            anim.attack();
-            anim instanceof Bonnie ? await pause(880) : await pause(1280);
-            if (isExitingGame.current) return;
-            animateStatic();
-            await pause(7000);
-            if (isExitingGame.current) return;
-            onDeathCleanUp();
-            setDisplay(Pages.MainMenu);
-        } else {
+
+            await pause(100);
+        }
+
+        if (isExitingGame.current) return;
+
+        // Recheck the door after the final wait interval before starting the
+        // jumpscare, so closing it at the last moment still protects the player.
+        if (doorSwitch?.getIsDoorClosed()) {
             anim.toggleAttacking();
-            if(anim instanceof Bonnie) {
-                document.getElementById("leftDoor")?.setAttribute("style", "pointer-events: all;");
-                anim.forceMove("2B");
+            if (isBonnie) {
+                anim.move(); // Leaving the door resets the staged-at-door state.
                 anim.forceMove("2A");
                 anim.forceMove("1B");
-                console.log("bonnie attempted an attack");
+                setAtLeftDoor(false);
+                leftSwitch.current?.refreshLight(false);
             } else {
-                anim.forceMove("4B");
+                anim.move(); // Leaving the door resets the staged-at-door state.
                 anim.forceMove("4A");
-                console.log("chica attempted an attack");
+                setAtRightDoor(false);
+                rightSwitch.current?.refreshLight(false);
             }
             isAnimatronicAttacking.current = false;
+            return;
         }
+
+        if (camFeed.getIsUsingCam()) {
+            camFeed.close();
+            await pause(350);
+            if (isExitingGame.current) return;
+        }
+
+        anim.attack();
+        anim instanceof Bonnie ? await pause(880) : await pause(1280);
+        if (isExitingGame.current) return;
+        animateStatic();
+        await pause(7000);
+        if (isExitingGame.current) return;
+        onDeathCleanUp();
+        setDisplay(Pages.MainMenu);
     }
 
 
@@ -364,18 +405,19 @@ export default function Game() {
         //Animatronic Movement and Attacking
         animatronics.forEach(anim => {
             if(anim.isActive()) {
-                if (anim instanceof Foxy && anim.getPosition() >= 3 && !isAnimatronicAttacking.current) {
+                if (anim instanceof Foxy && anim.getPosition() >= 4 && !isAnimatronicAttacking.current) {
+                // Position 4 is Foxy's run stage. Keep the run flag set so
+                // selecting camera 2A can play the hallway animation.
                 isAnimatronicAttacking.current = true;
-                camFeed.setFoxyRun(false);
-                foxyAttemptAttack(anim, camFeed.getFoxyRun() === false ? 250 : 15000);
+                const runDelay = camFeed.getFoxyRun() ? 15000 : 250;
+                foxyAttemptAttack(anim, runDelay);
             }
             if (time % anim.getMoveInt()! === 0 && time != 0) {
 
                 if(((anim instanceof Bonnie && anim.getPos() === "leftDoor") || (anim instanceof Chicka && anim.getPos() === "rightDoor")) && anim.getLastTurnAtDoor() && !isAnimatronicAttacking.current) {
                     anim.toggleAttacking();
-                    document.getElementById("leftSwitch")?.setAttribute("style", "pointer-events: none;");
                     isAnimatronicAttacking.current = true;
-                    bonnieOrChicaAttemptAttack(anim, camFeed.getIsUsingCam() === true ? 0 : 20000);
+                    bonnieOrChicaAttemptAttack(anim);
                 }
 
                 if(anim instanceof Freddy && anim.getPos() === "rightDoor" && anim.getLastTurnAtDoor() && !isAnimatronicAttacking.current) {
@@ -388,10 +430,14 @@ export default function Game() {
                     anim.move();
                     camFeed.setCameraFeed(camFeed.getLastCam());
                 }
-                if(anim.getLastTurnAtDoor() && anim instanceof Bonnie) {
-                    setAtLeftDoor(true);
-                } else if(anim.getLastTurnAtDoor() && anim instanceof Chicka) {
-                    setAtRightDoor(true);
+                if (anim instanceof Bonnie) {
+                    const atLeftDoor = anim.getPos() === "leftDoor" && anim.getLastTurnAtDoor();
+                    setAtLeftDoor(atLeftDoor);
+                    leftSwitch.current?.refreshLight(atLeftDoor);
+                } else if (anim instanceof Chicka) {
+                    const atRightDoor = anim.getPos() === "rightDoor" && anim.getLastTurnAtDoor();
+                    setAtRightDoor(atRightDoor);
+                    rightSwitch.current?.refreshLight(atRightDoor);
                 }
             }
         }
