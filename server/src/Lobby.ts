@@ -24,42 +24,45 @@ export class Lobby {
         }
     }
 
-    public setTeam(id: string,team: string) {
-        if(id === this.player) {
-            this.playerTeam = team;
-        } else if (id === this.host) {
-            this.hostTeam = team;
-        }
+    public setTeam(id: string, team: string): boolean {
+    if (team !== "anima" && team !== "minWage") {
+        return false;
     }
 
-    public getTeam(id: string) : string {
-        if(id === this.playerTeam) {
-            return this.playerTeam;
-        } else if (id === this.hostTeam){
-            return this.hostTeam;
-        } else {
-            return "";
-        }
+    if (id === this.player && this.hostTeam !== team) {
+        this.playerTeam = team;
+        return true;
+    } else if (id === this.host && this.playerTeam !== team) {
+        this.hostTeam = team;
+        return true;
+    }
+    return false;
+}
+
+    public getTeam(id: string): string | null {
+    if (id === this.player) {
+        return this.playerTeam;
+    } else if (id === this.host) {
+        return this.hostTeam;
     }
 
+    return null;
+}
     public getAnimatronicTeam(): string | null {
-        if(this.playerTeam === "anima") {
-            return this.playerTeam;
-        } else if(this.hostTeam === "anima") {
-            return this.hostTeam;
-        } else {
-            return null;
+        if (this.playerTeam === "anima") {
+            return this.player;
+        } else if (this.hostTeam === "anima") {
+            return this.host;
         }
+        return null;
     }
-
     public getMinWageTeam(): string | null {
-        if(this.playerTeam === "minWage") {
-            return this.playerTeam;
-        } else if(this.hostTeam === "minWage") {
-            return this.hostTeam;
-        } else {
-            return null;
+        if (this.playerTeam === "minWage") {
+            return this.player;
+        } else if (this.hostTeam === "minWage") {
+            return this.host;
         }
+        return null;
     }
 
     public removePlayer() {

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, type ReactNode } from "react";
+import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import { useGlobal } from "./GlobalContext";
 import audioHandler from "./SFX";
 import { Pages, usePage } from "./PageContext";
@@ -16,9 +16,17 @@ export default function MultiPlayer({children}: MultiPlayer) {
     const [lobbies, setLobbies] = useState<string[]>([]);
     const {ws,setWs, selectedLobby, setSelectedLobby, pid,setPid,clickPid, setClickPid, night, setNight} = useGlobal();
     const {display, setDisplay} = usePage();
-    const [team, setTeam] = useState<Map<string, string> | null>();
-    const [otherPlayer, setOtherPlayer] = useState<string | null>();
+    const [otherPlayer, setOtherPlayer] = useState<string | null>(null);
+    const selectedLobbyRef = useRef(selectedLobby);
+    const pidRef = useRef(pid);
+    const [animTeamPid, setAnimTeamPid] = useState<string>("");
+    const [wageTeamPid, setWageTeamPid] = useState<string>("");
 
+
+    useEffect(() => {
+        selectedLobbyRef.current = selectedLobby;
+        pidRef.current = pid;
+    }, [selectedLobby, pid]);
 
     const sendMessage = (message: string) => {
         try{
@@ -53,6 +61,14 @@ export default function MultiPlayer({children}: MultiPlayer) {
  
     const endLobby = () => {
         sendMessage(`endLobby_${pid}`);
+    }
+
+    const getTeams = () => {
+        sendMessage(`getTeamSelection_${pid}_${selectedLobby}`);
+    }
+
+    const removeSelfFromTeam = () => {
+        sendMessage(`removeFromTeam_${pid}_${selectedLobby}`);
     }
 
 	const buttonClick = () => {
@@ -98,12 +114,18 @@ export default function MultiPlayer({children}: MultiPlayer) {
                     connection.send(`getLobbies_${pid}`);
 				break;
                 case "setTeamSelection":
-                    if(messageParts[2] == "minWage") {
-                        document.getElementById("minWage")?.setAttribute("style", "pointer-events: none;");
+                    console.log(messageParts[1]);
+                    if(messageParts[1] == "minWage" && messageParts[2] != pidRef.current) {
+                        document.getElementById("minWage")?.setAttribute("disabled", "true");
+                    } else if(messageParts[1] == "anima" && messageParts[2] != pidRef.current) {
+                        document.getElementById("anima")?.setAttribute("disabled", "true");
                     } else {
-                        document.getElementById("anim")?.setAttribute("style", "pointer-events: none;");
+                        if(messageParts[3] === "minWage") {
+                            document.getElementById("minWage")?.removeAttribute("disabled");
+                        } else {
+                            document.getElementById("anima")?.removeAttribute("disabled");
+                        }
                     }
-                    team?.set(messageParts[1] as string, messageParts[2] as string);
                 break;
                 case "returnedLobbies":
                         if(messageParts[1] !== "") {
@@ -124,24 +146,28 @@ export default function MultiPlayer({children}: MultiPlayer) {
                 break;
                 case "leftLobby":
                     console.log(`${pid} Left Lobby`)
-                    setOtherPlayer(null);
-                    setSelectedLobby(null);
+                    if(selectedLobbyRef.current === pidRef.current) {
+                        setOtherPlayer(null);
+                    } else {
+                        setOtherPlayer(null);
+                        setSelectedLobby(null);
+                    }
                 break;
                 case "joined":
-                        if(pid !== messageParts[1]) {
-                            setSelectedLobby(messageParts[1]!);
-                        }
-                        if(otherPlayer === null) {
-                            setOtherPlayer(messageParts[1]);
-                        }
-                        break;
+                    setSelectedLobby(messageParts[1]!);
+                    setOtherPlayer(messageParts[2]!);
+                    getTeams();
                 break;
                 case "attempted":
                     if(messageParts[1] === "join") {
                         window.alert(`Attempted to join ${messageParts[2]?.slice(4,10)}. However, the lobby is full.`);
                     }
                 break;
-            }
+                case "teamsChosen":
+                    setAnimTeamPid(messageParts[1]!);
+                    setWageTeamPid(messageParts[2]!);
+                    break;
+                }
 		setWs(connection);
     } catch(error) {
         console.error("Error processing communication ", error);
@@ -165,39 +191,54 @@ export default function MultiPlayer({children}: MultiPlayer) {
         <div className="main-menu" id="mainMenu">
             <div id="title" className="h1 title text-white">
                 <button className="flat-button" onClick={() => {
-                    if(pid === selectedLobby) {
-                        setSelectedLobby(null);
+                    if(pidRef.current === selectedLobbyRef.current) {
                         endLobby();
                     } else {
                         leaveLobby();
                     }
+                    setSelectedLobby(null);
                     getLobbies();
                 }}> {'<'} </button>
                 Lobby
                 <div className="h4 ms-4">
-                Your ID: {pid.slice(4, 10)}
-                </div>  
-                <div className="h4 ms-4">
-                Players Connected: {otherPlayer !== null ? otherPlayer?.slice(4,10) : ""} {pid.slice(4,10)}
+                    {selectedLobbyRef.current === pidRef.current ? "HOST/YOU": "HOST"}: {selectedLobby.slice(4,10)}
+                    <br/>
+                    {pidRef.current === otherPlayer ? "YOU": "Opponent"}: {otherPlayer == null ? "No Player Has Connected": otherPlayer.slice(4,10)}
                 </div>                                                                          
             </div>
             <div className="align-menu-button">
-                <div className="h1 text-white text-center" id="newGameButton" onClick={() => {
+                <div className="h1 text-white text-center"onClick={() => {
 
                 }}>CHOOSE YOUR TEAM:</div>
             </div>
             <div className="align-menu-button text-center text-white">
                 <button className="h3 flat-button mx-4 my-4" id="minWage" onClick={() => {
-                    chooseTeam("minWage");
+                    if(wageTeamPid == "") {
+                        setWageTeamPid(pid);
+                        chooseTeam("minWage");
+                    } else if(wageTeamPid === pidRef.current) {
+                        removeSelfFromTeam();
+                    }
                 }}>
                     Minimum Wage Employee
                 </button>
                 <button className="flat-button h3 mx-4 my-4 text-white" id="anima"
                  onClick={() => {
-                    chooseTeam("anima");
+                    if(animTeamPid === "") {
+                        setAnimTeamPid(pid);
+                        chooseTeam("anima");
+                    } else if(animTeamPid === pidRef.current) {
+                        removeSelfFromTeam();
+                    }
                 }}>
                     Animatronics
                 </button>
+            </div>
+            <div className="align-menu-button" id="lobbySelection">
+                <div className="h1 text-white text-center">{selectedLobby.slice(4,10)}</div>
+            </div>
+            <div className="align-menu-button" id="clientSelection">
+                <div className="h1 text-white text-center">{otherPlayer === null ? "": otherPlayer?.slice(4,10)}</div>
             </div>
             </div>
         </>

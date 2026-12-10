@@ -71,10 +71,10 @@ wsServer.on("connection", (observer: WebSocket) => { //observer registration
                     const hostSocket = activeLobbies.get(hostId)?.getHostWebSocket();
                     lobby.addPlayer(pid, observer);
                     if (hostSocket?.readyState === WebSocket.OPEN) {
-                        hostSocket.send(`joined_${pid}`);
+                        hostSocket.send(`joined_${hostId}_${MessageParts[1]}`);
                     }
                     if (observer.readyState === WebSocket.OPEN) {
-                        observer.send(`joined_${hostId}`);
+                        observer.send(`joined_${hostId}_${MessageParts[1]}`);
                     }
                     console.log(`${pid} joined ${hostId}'s lobby`);
                 } else {
@@ -111,12 +111,36 @@ wsServer.on("connection", (observer: WebSocket) => { //observer registration
                             const playerSocket = activeLobbies.get(hostIds)?.getPlayerWebSocket();
                             activeLobbies.get(hostIds)?.setTeam(pid, MessageParts[3]);
                             if(playerSocket?.readyState === WebSocket.OPEN) {
-                                playerSocket.send(`setTeamSelection_${activeLobbies.get(hostIds)?.getTeam(pid)}`);
+                                playerSocket.send(`setTeamSelection_${activeLobbies.get(hostIds)?.getTeam(pid)}_${pid}`);
                             }
                             if(hostSocket?.readyState === WebSocket.OPEN) {
-                                hostSocket.send(`setTeamSelection_${activeLobbies.get(hostIds)?.getTeam(pid)}`);
+                                hostSocket.send(`setTeamSelection_${activeLobbies.get(hostIds)?.getTeam(pid)}_${pid}`);
                             }
                         }
+                    }
+                break;
+                case "getTeamSelection":
+                    const lobbyTeam = activeLobbies.get(MessageParts[2]);
+                    const hostSocketTeam = activeLobbies.get(MessageParts[2])?.getHostWebSocket();
+                    const playerSocketTeam = activeLobbies.get(MessageParts[2])?.getPlayerWebSocket();
+                    if(playerSocketTeam?.readyState === WebSocket.OPEN) {
+                        playerSocketTeam.send(`teamsChosen_${lobbyTeam?.getAnimatronicTeam()}_${lobbyTeam?.getMinWageTeam()}`);
+                    }
+                    if(hostSocketTeam?.readyState === WebSocket.OPEN) {
+                        hostSocketTeam.send(`teamsChosen_${lobbyTeam?.getAnimatronicTeam()}_${lobbyTeam?.getMinWageTeam()}`);
+                    }
+                break;
+                case "removeFromTeam":
+                    const lobbyToRemoveFrom = activeLobbies.get(MessageParts[2]);
+                    const previousTeam = lobbyToRemoveFrom?.getTeam(MessageParts[1]);
+                    const hostSocket = activeLobbies.get(MessageParts[2])?.getHostWebSocket();
+                    const playerSocket = activeLobbies.get(MessageParts[2])?.getPlayerWebSocket();
+                    lobbyToRemoveFrom?.setTeam(MessageParts[1], "");
+                    if(playerSocket?.readyState === WebSocket.OPEN) {
+                        playerSocket.send(`setTeamSelection_${activeLobbies.get(MessageParts[2])?.getTeam(pid)}_${pid}_${previousTeam}`);
+                    }
+                    if(hostSocket?.readyState === WebSocket.OPEN) {
+                        hostSocket.send(`setTeamSelection_${activeLobbies.get(MessageParts[2])?.getTeam(pid)}_${pid}_${previousTeam}`);
                     }
                 break;
             }

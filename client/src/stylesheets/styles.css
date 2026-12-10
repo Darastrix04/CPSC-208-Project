@@ -11,6 +11,10 @@
 .flat-button:hover {
     background-color: gray;
 }
+.flat-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
 .delete-button {
     background-color: red;
 }
@@ -20,6 +24,7 @@
 .align-menu-button {
     padding-left: 5rem;
 }
+
 .title {
     font-size: 5rem;
     padding-left: 12rem;

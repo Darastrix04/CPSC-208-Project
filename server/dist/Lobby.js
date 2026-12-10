@@ -23,45 +23,45 @@ class Lobby {
         }
     }
     setTeam(id, team) {
-        if (id === this.player) {
+        if (team !== "anima" && team !== "minWage") {
+            return false;
+        }
+        if (id === this.player && this.hostTeam !== team) {
             this.playerTeam = team;
+            return true;
         }
-        else if (id === this.host) {
+        else if (id === this.host && this.playerTeam !== team) {
             this.hostTeam = team;
+            return true;
         }
+        return false;
     }
     getTeam(id) {
-        if (id === this.playerTeam) {
+        if (id === this.player) {
             return this.playerTeam;
         }
-        else if (id === this.hostTeam) {
+        else if (id === this.host) {
             return this.hostTeam;
         }
-        else {
-            return "";
-        }
+        return null;
     }
     getAnimatronicTeam() {
         if (this.playerTeam === "anima") {
-            return this.playerTeam;
+            return this.player;
         }
         else if (this.hostTeam === "anima") {
-            return this.hostTeam;
+            return this.host;
         }
-        else {
-            return null;
-        }
+        return null;
     }
     getMinWageTeam() {
         if (this.playerTeam === "minWage") {
-            return this.playerTeam;
+            return this.player;
         }
         else if (this.hostTeam === "minWage") {
-            return this.hostTeam;
+            return this.host;
         }
-        else {
-            return null;
-        }
+        return null;
     }
     removePlayer() {
         if (this.player !== null) {

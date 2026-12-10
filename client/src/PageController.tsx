@@ -3,7 +3,6 @@ import Game from "./Game";
 import GameProvider from "./GameProvider";
 import MainMenu from "./MainMenu";
 import MultiPlayer from "./MultiPlayer";
-import MultiPlayerLobby from "./MultiPlayerLobby";
 import Options from "./Options";
 import { Pages, usePage } from "./PageContext";
 
