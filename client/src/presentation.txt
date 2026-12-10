@@ -1,5 +1,5 @@
    [Isaac]
-   Announce the Title and our Team Members
+   Announce the Title and our group name Unpaid Interns
    Go Into the Options menu
     - show current night & night selector
     - show off the working volume function
@@ -11,7 +11,7 @@
     show animatronic progression either natually or force move andsee on cameras
     explain how to win and how you lose
     explain lore of game and newspapers
-    introduce them and the game mechanics (doors, cameras, lights, battery)
+    introduce them and the game mechanics (time, doors, cameras, map, map labels, lights, battery)
     force one night victory
 
     [antonio]

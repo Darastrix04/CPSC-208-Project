@@ -133,22 +133,22 @@ class Camera {
                     break;
                 case "4B":
                     cameraName.src = "ASSETS/TEXTURES/CAMERA/camera_names/e_hall_corner_text.png";
-                    switch (Math.floor(Math.random() * 10)) {
-                        case 0:
-                            this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/e_hall_corner/e_hall_corner_lore_1.png");
-                            break;
-                        case 1:
-                            this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/e_hall_corner/e_hall_corner_lore_2.png");
-                            break;
-                        case 2:
-                            this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/e_hall_corner/e_hall_corner_lore_3.png");
-                            break;
-                        case 3:
-                            this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/e_hall_corner/e_hall_corner_lore_4.png");
-                            break;
-                        default:
-                            this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/e_hall_corner/e_hall_corner_empty.png");
-                    }
+                    // switch (Math.floor(Math.random() * 10)) {
+                    //     case 0:
+                    //         this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/e_hall_corner/e_hall_corner_lore_1.png");
+                    //         break;
+                    //     case 1:
+                    //         this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/e_hall_corner/e_hall_corner_lore_2.png");
+                    //         break;
+                    //     case 2:
+                    //         this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/e_hall_corner/e_hall_corner_lore_3.png");
+                    //         break;
+                    //     case 3:
+                    //         this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/e_hall_corner/e_hall_corner_lore_4.png");
+                    //         break;
+                    //     default:
+                    //         this.cameras.set(cam, "ASSETS/TEXTURES/CAMERA/e_hall_corner/e_hall_corner_empty.png");
+                    // }
                     break;
                 case "5":
                     cameraName.src = "ASSETS/TEXTURES/CAMERA/camera_names/backstage_text.png";
