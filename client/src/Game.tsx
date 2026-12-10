@@ -534,9 +534,9 @@ export default function Game() {
         document.getElementById("HUD")?.setAttribute("style", "display: block;");
         document.getElementById("gameView")?.setAttribute("style", "display: block;");
         document.getElementById("backgroundCutScene")?.setAttribute("style", "display: none;");
-        if(night + 1 <= 4) {
+        if(night < 5) {
             setNight(night + 1);
-            setMaxNight(night + 1);
+            setMaxNight(Math.max(maxNight, night + 1));
         }
     };
 
